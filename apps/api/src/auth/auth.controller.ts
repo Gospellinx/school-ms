@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, Get, Patch, Post } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, Patch, Post, UnauthorizedException } from '@nestjs/common';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
 import { eq } from 'drizzle-orm';
@@ -40,6 +40,8 @@ export class AuthController {
         .from(staff)
         .where(eq(staff.id, user.staffId)),
     );
+    // The account was removed (e.g. the demo was reseeded): end the session so the app sends them to sign in.
+    if (!school || !me) throw new UnauthorizedException('Your account was not found. Please sign in again.');
     return { school, staff: me };
   }
 
