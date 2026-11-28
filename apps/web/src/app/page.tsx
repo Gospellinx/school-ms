@@ -91,7 +91,7 @@ export default function SignIn() {
 
   return (
     <AuthFrame shy={shy}>
-      <h1 className="text-[1.9rem] leading-tight font-bold tracking-tight">{kind === "platform" ? "Linx School staff" : "Welcome back"}</h1>
+      <h1 className="text-[2rem] leading-[1.1] font-medium tracking-[-0.03em]">{kind === "platform" ? "Linx School staff" : "Welcome back"}</h1>
       <p className="mt-1 text-[15px] text-muted">{kind === "platform" ? "Sign in to manage all schools." : "Sign in to your school portal."}</p>
 
       {kind !== "platform" ? (

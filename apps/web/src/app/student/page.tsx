@@ -60,7 +60,7 @@ export default function StudentDashboard() {
               />
 
               <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
-                <Card className="bg-gradient-to-b from-orchid-100/70 to-white">
+                <Card className="bg-orchid-100/50">
                   <CardHeader title="Scores by subject" subtitle={scored[0]?.latestTerm ? `From ${scored[0].latestTerm} results` : "From your released results"} />
                   {scored.length ? (
                     <BarChart data={scored.map((s) => ({ label: s.subjectName.split(" ")[0]!, value: Math.round(s.latestScore!) }))} max={100} unit="percent" height={220} />

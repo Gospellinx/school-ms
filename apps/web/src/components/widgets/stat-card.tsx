@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export function StatCard({ icon: Icon, label, value, delta, tone = "brand" }: { icon: LucideIcon; label: string; value: string; delta?: string; tone?: "brand" | "orchid" | "amber" | "green" }) {
   const tones = {
     brand: "bg-brand-50 text-brand-600",
-    orchid: "bg-orchid-100 text-fuchsia-600",
+    orchid: "bg-orchid-100 text-orchid-600",
     amber: "bg-amber-50 text-amber-600",
     green: "bg-emerald-50 text-emerald-600",
   };

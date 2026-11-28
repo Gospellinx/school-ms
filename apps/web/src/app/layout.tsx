@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import { PwaRegister } from "@/components/pwa-register";
 
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
   icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#6a3bf0", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0b78c2", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

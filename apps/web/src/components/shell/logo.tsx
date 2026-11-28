@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** The Linx School mark and name. `light` is for purple backgrounds. */
+/** The Linx School mark and name. `light` is for dark brand backgrounds. */
 export function Logo({ href = "/", light = false }: { href?: string; light?: boolean }) {
   const dot = cn("absolute h-2 w-2 rounded-full", light ? "bg-brand-600" : "bg-white");
   return (

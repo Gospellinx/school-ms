@@ -79,7 +79,7 @@ export default function RegisterSchool() {
         ))}
       </ol>
 
-      <h1 className="mt-5 text-[1.9rem] leading-tight font-bold tracking-tight">{step === 0 ? "Register your school" : "Create your account"}</h1>
+      <h1 className="mt-5 text-[2rem] leading-[1.1] font-medium tracking-[-0.03em]">{step === 0 ? "Register your school" : "Create your account"}</h1>
       <p className="mt-1 text-[15px] text-muted">
         {step === 0
           ? "You get Nursery, Primary, JSS and SS sections with standard grading. You can change them later."

@@ -76,7 +76,7 @@ export function BarChart({
                 <span
                   className={cn(
                     "w-full rounded-t-xl transition-all",
-                    on ? "bg-gradient-to-b from-brand-500 to-brand-400" : "bg-gradient-to-b from-orchid-200 to-brand-100 group-hover:from-orchid-300",
+                    on ? "bg-brand-600" : "bg-brand-200 group-hover:bg-brand-300",
                   )}
                   style={{ height: Math.max(4, h) }}
                 />

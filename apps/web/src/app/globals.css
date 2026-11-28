@@ -1,33 +1,51 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Helvetica Neue from the device (see "Linx Sans" below); Arial elsewhere. Not bundled: it is a licensed font. */
+  --font-sans: "Linx Sans", Arial, sans-serif;
 
-  --color-brand-50: #f4f1ff;
-  --color-brand-100: #ebe5ff;
-  --color-brand-200: #d9ceff;
-  --color-brand-300: #bda8ff;
-  --color-brand-400: #9b78fb;
-  --color-brand-500: #7c4df6;
-  --color-brand-600: #6a3bf0;
-  --color-brand-700: #5a2bd6;
-  --color-brand-800: #4a25ad;
-  --color-brand-900: #3d218a;
+  /* Brand: light blue. White text on brand-600 is 4.7:1. */
+  --color-brand-50: #f0f8ff;
+  --color-brand-100: #e1f0fc;
+  --color-brand-200: #c2e1f9;
+  --color-brand-300: #8fc9f2;
+  --color-brand-400: #52aceb;
+  --color-brand-500: #2491de;
+  --color-brand-600: #0b78c2;
+  --color-brand-700: #0a619c;
+  --color-brand-800: #0c5080;
+  --color-brand-900: #0f4269;
 
-  --color-orchid-100: #fbe8ff;
-  --color-orchid-200: #f5d0fe;
-  --color-orchid-300: #f0abfc;
-  --color-orchid-400: #e879f9;
+  /* Accent: green (the token keeps its old name to avoid churn). */
+  --color-orchid-100: #e3f7ec;
+  --color-orchid-200: #c4eed6;
+  --color-orchid-300: #8fdcb1;
+  --color-orchid-400: #33b872;
+  --color-orchid-600: #15803d;
 
-  --color-canvas: #f4f4f6;
-  --color-ink: #16151c;
-  --color-muted: #6f6c7a;
-  --color-line: #ecebf0;
+  --color-canvas: #f5f8fb;
+  --color-ink: #0f1a24;
+  --color-muted: #5b6876;
+  --color-line: #e3e9ef;
 
   --radius-xl: 1rem;
   --radius-2xl: 1.25rem;
   --radius-3xl: 1.75rem;
 }
+
+/*
+ * "Linx Sans" is Helvetica Neue taken from the device, one exact face per weight. Asking for the
+ * family by name lets the system pick any face it likes, and machines with big Helvetica
+ * collections can hand back an outline or condensed cut for bold. Where none is installed
+ * (most Windows and Android), these faces fail and Arial is used instead.
+ */
+@font-face { font-family: "Linx Sans"; font-weight: 300; src: local("Helvetica Neue Light"), local("HelveticaNeue-Light"); }
+@font-face { font-family: "Linx Sans"; font-weight: 400; src: local("Helvetica Neue"), local("HelveticaNeue"), local("HelveticaNeue-Roman"), local("Helvetica Neue Roman"); }
+@font-face { font-family: "Linx Sans"; font-weight: 500; src: local("Helvetica Neue Medium"), local("HelveticaNeue-Medium"); }
+@font-face { font-family: "Linx Sans"; font-weight: 600 700; src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"); }
+@font-face { font-family: "Linx Sans"; font-weight: 800 900; src: local("Helvetica Neue Heavy"), local("HelveticaNeue-Heavy"), local("Helvetica Neue Black"), local("HelveticaNeue-Black"); }
+@font-face { font-family: "Linx Sans"; font-weight: 400; font-style: italic; src: local("Helvetica Neue Italic"), local("HelveticaNeue-Italic"); }
+@font-face { font-family: "Linx Sans"; font-weight: 600 700; font-style: italic; src: local("Helvetica Neue Bold Italic"), local("HelveticaNeue-BoldItalic"); }
 
 @layer base {
   html { -webkit-tap-highlight-color: transparent; }
@@ -65,22 +83,13 @@
 .linx-bob { animation: linx-bob 3.6s ease-in-out infinite; }
 .linx-wave { animation: linx-wave 4.5s ease-in-out infinite; }
 .linx-dot { animation: linx-dot 1.2s ease-in-out infinite; }
-/* The spark on Linx's antenna (and the Linx AI mark) twinkles now and then. */
-@keyframes linx-twinkle { 0%, 82%, 100% { transform: scale(1) rotate(0deg); } 88% { transform: scale(1.35) rotate(45deg); } 94% { transform: scale(0.9) rotate(90deg); } }
-.linx-twinkle { animation: linx-twinkle 5s ease-in-out infinite; }
 /* Linx's hands slide up to cover its eyes while a password is typed. */
 .linx-hand { transform-box: fill-box; transform-origin: center; transition: transform 380ms cubic-bezier(0.34, 1.4, 0.64, 1); }
 /* Sign-in showcase: screenshots cross-fade, the speech bubble pops in. */
 @keyframes linx-pop { from { opacity: 0; transform: translateY(6px) scale(0.96); } to { opacity: 1; transform: none; } }
 .linx-pop { animation: linx-pop 420ms cubic-bezier(0.34, 1.4, 0.64, 1) both; }
 @media (prefers-reduced-motion: reduce) {
-  .linx-bob, .linx-wave, .linx-dot, .linx-twinkle, .linx-pop { animation: none; }
+  .linx-bob, .linx-wave, .linx-dot, .linx-pop { animation: none; }
   .linx-hand { transition: none; }
 }
 
-/* Sign-in backdrop: a faint grid that fades out towards the edges. */
-.auth-grid {
-  background-image: linear-gradient(to right, rgb(106 59 240 / 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgb(106 59 240 / 0.07) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-}
