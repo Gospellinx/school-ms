@@ -54,6 +54,8 @@ import { AutomationsService } from './autopilot/automations.service';
 import { AutopilotController } from './autopilot/autopilot.controller';
 import { PayLinksController } from './autopilot/pay-links.controller';
 import { EmailProvider, emailProviderFactory } from './messaging/email.provider';
+import { AgentController } from './agent/agent.controller';
+import { AgentService } from './agent/agent.service';
 
 @Module({
   imports: [DbModule, AuthModule],
@@ -83,6 +85,9 @@ import { EmailProvider, emailProviderFactory } from './messaging/email.provider'
     InsightsController,
     ParentForecastController,
     LiveController,
+    AutopilotController,
+    PayLinksController,
+    AgentController,
     AdmissionsController,
     PublicSchoolController,
   ],
@@ -108,6 +113,8 @@ import { EmailProvider, emailProviderFactory } from './messaging/email.provider'
     LessonBookService,
     InsightsService,
     LiveService,
+    AutomationsService,
+    AgentService,
     { provide: EmailProvider, useFactory: emailProviderFactory },
     AdmissionsEmailService,
     AdmissionsService,

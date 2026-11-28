@@ -883,3 +883,32 @@ export interface LessonBookOverview {
     percent: number | null;
   }[];
 }
+
+// ------------------------------------------------------------ Linx AI assistant
+
+export type AgentPortal = "admin" | "teacher" | "student" | "parent" | "super-admin";
+
+export interface AgentHome {
+  portal: AgentPortal;
+  name: string;
+  firstName: string;
+  schoolName: string | null;
+  today: string;
+  /** ai: Claude writes replies. practice: replies are built from the school's figures without AI. */
+  mode: "ai" | "practice";
+  allowance: { usedPct: number } | null;
+  highlights: { text: string; href?: string }[];
+  suggestions: string[];
+}
+
+export interface AgentAction {
+  label: string;
+  href: string;
+}
+
+export interface AgentReply {
+  reply: string;
+  actions: AgentAction[];
+  followUps: string[];
+  source: "ai" | "offline" | "safety";
+}

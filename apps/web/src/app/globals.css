@@ -57,3 +57,12 @@
   .lesson-book .lesson-page { break-before: page; border-top: 0 !important; margin-top: 0 !important; padding-top: 0 !important; }
   .lesson-book table, .lesson-book .rounded-xl { break-inside: avoid; }
 }
+
+/* Linx AI mascot: a slow bob and an occasional wave. Off for people who prefer less motion. */
+@keyframes linx-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes linx-wave { 0%, 70%, 100% { transform: rotate(0deg); } 78% { transform: rotate(-14deg); } 86% { transform: rotate(6deg); } 94% { transform: rotate(-10deg); } }
+@keyframes linx-dot { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+.linx-bob { animation: linx-bob 3.6s ease-in-out infinite; }
+.linx-wave { animation: linx-wave 4.5s ease-in-out infinite; }
+.linx-dot { animation: linx-dot 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .linx-bob, .linx-wave, .linx-dot { animation: none; } }
