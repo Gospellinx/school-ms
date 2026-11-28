@@ -65,4 +65,22 @@
 .linx-bob { animation: linx-bob 3.6s ease-in-out infinite; }
 .linx-wave { animation: linx-wave 4.5s ease-in-out infinite; }
 .linx-dot { animation: linx-dot 1.2s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .linx-bob, .linx-wave, .linx-dot { animation: none; } }
+/* The spark on Linx's antenna (and the Linx AI mark) twinkles now and then. */
+@keyframes linx-twinkle { 0%, 82%, 100% { transform: scale(1) rotate(0deg); } 88% { transform: scale(1.35) rotate(45deg); } 94% { transform: scale(0.9) rotate(90deg); } }
+.linx-twinkle { animation: linx-twinkle 5s ease-in-out infinite; }
+/* Linx's hands slide up to cover its eyes while a password is typed. */
+.linx-hand { transform-box: fill-box; transform-origin: center; transition: transform 380ms cubic-bezier(0.34, 1.4, 0.64, 1); }
+/* Sign-in showcase: screenshots cross-fade, the speech bubble pops in. */
+@keyframes linx-pop { from { opacity: 0; transform: translateY(6px) scale(0.96); } to { opacity: 1; transform: none; } }
+.linx-pop { animation: linx-pop 420ms cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .linx-bob, .linx-wave, .linx-dot, .linx-twinkle, .linx-pop { animation: none; }
+  .linx-hand { transition: none; }
+}
+
+/* Sign-in backdrop: a faint grid that fades out towards the edges. */
+.auth-grid {
+  background-image: linear-gradient(to right, rgb(106 59 240 / 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgb(106 59 240 / 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}

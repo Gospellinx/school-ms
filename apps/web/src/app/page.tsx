@@ -2,8 +2,9 @@
 import { clearOfflineData } from "@/lib/offline";
 import * as React from "react";
 import Link from "next/link";
-import { BookOpen, CheckCircle2, GraduationCap, HeartHandshake, ShieldCheck } from "lucide-react";
-import { Logo } from "@/components/shell/logo";
+import { ArrowRight, BookOpen, GraduationCap, HeartHandshake, ShieldCheck } from "lucide-react";
+import { AuthFrame } from "@/components/auth/auth-frame";
+import { PasswordInput } from "@/components/auth/password-input";
 import { Input, Label } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ErrorNote, SuccessNote } from "@/components/ui/feedback";
@@ -45,6 +46,7 @@ export default function SignIn() {
   const [notice, setNotice] = React.useState<string | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
+  const [shy, setShy] = React.useState(false);
 
   const v = (k: string) => values[k] ?? "";
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement>) => setValues({ ...values, [k]: e.target.value });
@@ -88,130 +90,112 @@ export default function SignIn() {
   }
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
-      <section className="relative hidden overflow-hidden bg-brand-600 p-12 text-white lg:flex lg:flex-col">
-        <div className="pointer-events-none absolute -top-32 -right-20 h-96 w-96 rounded-full bg-brand-500/70 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 left-10 h-80 w-80 rounded-full bg-orchid-400/30 blur-3xl" />
-        <div className="relative flex items-center gap-2.5 text-xl font-bold">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-brand-600">L</span> Linx School
-        </div>
-        <div className="relative mt-auto max-w-lg">
-          <h1 className="text-5xl leading-tight font-bold tracking-tight">Results, fees and WAEC prep in one place.</h1>
-          <p className="mt-4 text-lg text-white/85">Built for Nigerian schools, from Nursery to SS 3. Works on any phone, even on slow data.</p>
-          <ul className="mt-10 grid gap-3 text-white/90">
-            {["Report cards, broadsheets and positions worked out for you", "Parents pay fees online and get results by SMS", "CBT tests and AI exam prep from each student's own results"].map((t) => (
-              <li key={t} className="flex items-center gap-3"><CheckCircle2 className="h-5 w-5 shrink-0" /> {t}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
+    <AuthFrame shy={shy}>
+      <h1 className="text-[1.9rem] leading-tight font-bold tracking-tight">{kind === "platform" ? "Linx School staff" : "Welcome back"}</h1>
+      <p className="mt-1 text-[15px] text-muted">{kind === "platform" ? "Sign in to manage all schools." : "Sign in to your school portal."}</p>
 
-      <section className="flex flex-col px-5 py-8 sm:px-10 lg:justify-center lg:px-16">
-        <div className="lg:hidden"><Logo /></div>
-        <div className="mx-auto mt-10 w-full max-w-md lg:mt-0">
-          <h2 className="text-3xl font-bold tracking-tight">{kind === "platform" ? "Linx School staff" : "Welcome back"}</h2>
-          <p className="mt-1 text-muted">{kind === "platform" ? "Sign in to manage all schools." : "Sign in to your school portal."}</p>
+      {kind !== "platform" ? (
+        <div className="mt-6 grid grid-cols-3 gap-1 rounded-2xl bg-canvas p-1 [@media(max-height:760px)]:mt-4" role="tablist" aria-label="I am signing in as">
+          {KINDS.map(({ kind: k, label, icon: Icon }) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={kind === k}
+              onClick={() => choose(k)}
+              className={cn(
+                "flex h-10 items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-colors",
+                kind === k ? "bg-white text-brand-700 shadow-sm ring-1 ring-line" : "text-muted hover:text-ink",
+              )}
+            >
+              <Icon className="h-4 w-4" /> {label}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
-          {kind !== "platform" ? (
-            <div className="mt-6 grid grid-cols-3 gap-1 rounded-2xl bg-white p-1" role="tablist">
-              {KINDS.map(({ kind: k, label, icon: Icon }) => (
-                <button
-                  key={k}
-                  type="button"
-                  role="tab"
-                  aria-selected={kind === k}
-                  onClick={() => choose(k)}
-                  className={cn("flex h-10 items-center justify-center gap-2 rounded-xl text-sm font-semibold", kind === k ? "bg-brand-600 text-white" : "text-muted hover:text-ink")}
-                >
-                  <Icon className="h-4 w-4" /> {label}
-                </button>
-              ))}
+      <form className="mt-5 flex flex-col gap-3.5 [@media(max-height:760px)]:mt-4 [@media(max-height:760px)]:gap-3" onSubmit={submit}>
+        <ErrorNote>{error}</ErrorNote>
+        <SuccessNote>{notice}</SuccessNote>
+        {kind !== "platform" ? (
+          <div>
+            <Label htmlFor="school">School code</Label>
+            <Input id="school" className="h-11" placeholder="e.g. gcis" value={v("schoolSlug")} onChange={set("schoolSlug")} required autoComplete="organization" />
+          </div>
+        ) : null}
+        {kind === "staff" || kind === "platform" ? (
+          <>
+            <div>
+              <Label htmlFor="email">Email address</Label>
+              <Input id="email" className="h-11" type="email" placeholder="you@school.ng" value={v("email")} onChange={set("email")} required autoComplete="email" />
             </div>
-          ) : null}
-
-          <form className="mt-6 flex flex-col gap-4" onSubmit={submit}>
-            <ErrorNote>{error}</ErrorNote>
-            <SuccessNote>{notice}</SuccessNote>
-            {kind !== "platform" ? (
+            <div>
+              <Label htmlFor="pw">Password</Label>
+              <PasswordInput id="pw" className="h-11" value={v("password")} onChange={set("password")} required autoComplete="current-password" onShyChange={setShy} />
+            </div>
+          </>
+        ) : kind === "student" ? (
+          <>
+            <div>
+              <Label htmlFor="adm">Admission number</Label>
+              <Input id="adm" className="h-11" placeholder="e.g. GCIS/S/001" value={v("admissionNumber")} onChange={set("admissionNumber")} required />
+            </div>
+            <div>
+              <Label htmlFor="pin">PIN</Label>
+              <PasswordInput id="pin" className="h-11" inputMode="numeric" placeholder="6-digit PIN from your school" value={v("pin")} onChange={set("pin")} required onShyChange={setShy} />
+            </div>
+          </>
+        ) : (
+          <>
+            <div>
+              <Label htmlFor="phone">Phone number the school has for you</Label>
+              <Input id="phone" className="h-11" type="tel" inputMode="tel" placeholder="0803 123 4567" value={v("phone")} onChange={set("phone")} required disabled={codeSent} />
+            </div>
+            {codeSent ? (
               <div>
-                <Label htmlFor="school">School code</Label>
-                <Input id="school" placeholder="e.g. gcis" value={v("schoolSlug")} onChange={set("schoolSlug")} required autoComplete="organization" />
+                <Label htmlFor="code">6-digit code</Label>
+                <Input id="code" className="h-11" inputMode="numeric" autoComplete="one-time-code" value={v("code")} onChange={set("code")} required />
+                <button type="button" className="mt-2 text-sm font-semibold text-brand-600" onClick={() => { setCodeSent(false); setNotice(null); }}>
+                  Use a different number
+                </button>
               </div>
             ) : null}
-            {kind === "staff" || kind === "platform" ? (
-              <>
-                <div>
-                  <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" placeholder="you@school.ng" value={v("email")} onChange={set("email")} required autoComplete="email" />
-                </div>
-                <div>
-                  <Label htmlFor="pw">Password</Label>
-                  <Input id="pw" type="password" value={v("password")} onChange={set("password")} required autoComplete="current-password" />
-                </div>
-              </>
-            ) : kind === "student" ? (
-              <>
-                <div>
-                  <Label htmlFor="adm">Admission number</Label>
-                  <Input id="adm" placeholder="e.g. GCIS/S/001" value={v("admissionNumber")} onChange={set("admissionNumber")} required />
-                </div>
-                <div>
-                  <Label htmlFor="pin">PIN</Label>
-                  <Input id="pin" type="password" inputMode="numeric" placeholder="6-digit PIN from your school" value={v("pin")} onChange={set("pin")} required />
-                </div>
-              </>
-            ) : (
-              <>
-                <div>
-                  <Label htmlFor="phone">Phone number the school has for you</Label>
-                  <Input id="phone" type="tel" inputMode="tel" placeholder="0803 123 4567" value={v("phone")} onChange={set("phone")} required disabled={codeSent} />
-                </div>
-                {codeSent ? (
-                  <div>
-                    <Label htmlFor="code">6-digit code</Label>
-                    <Input id="code" inputMode="numeric" autoComplete="one-time-code" value={v("code")} onChange={set("code")} required />
-                    <button type="button" className="mt-2 text-sm font-semibold text-brand-600" onClick={() => { setCodeSent(false); setNotice(null); }}>
-                      Use a different number
-                    </button>
-                  </div>
-                ) : null}
-              </>
-            )}
-            <Button size="lg" className="mt-2 w-full" disabled={busy}>
-              {busy ? "Please wait…" : kind === "parent" && !codeSent ? "Text me a code" : "Sign in"}
-            </Button>
-          </form>
+          </>
+        )}
+        <Button size="lg" className="group mt-1 w-full" disabled={busy}>
+          {busy ? "Please wait…" : kind === "parent" && !codeSent ? "Text me a code" : "Sign in"}
+          {busy ? null : <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />}
+        </Button>
+      </form>
 
-          <div className="mt-6 flex flex-col gap-2 text-center text-sm text-muted">
-            {kind === "staff" ? <p>New school? <Link href="/register" className="font-semibold text-brand-600">Register your school</Link></p> : null}
-            {kind === "platform" ? (
-              <button type="button" className="font-semibold text-brand-600" onClick={() => choose("staff")}>Back to school sign-in</button>
-            ) : (
-              <button type="button" className="inline-flex items-center justify-center gap-1.5" onClick={() => choose("platform")}>
-                <ShieldCheck className="h-4 w-4" /> Linx School staff sign-in
-              </button>
-            )}
-          </div>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-muted [@media(max-height:760px)]:mt-4">
+        {kind === "platform" ? (
+          <button type="button" className="font-semibold text-brand-600" onClick={() => choose("staff")}>Back to school sign-in</button>
+        ) : (
+          <>
+            {kind === "staff" ? <p>New school? <Link href="/register" className="font-semibold text-brand-600 hover:text-brand-700">Register your school</Link></p> : <span />}
+            <button type="button" className="inline-flex items-center gap-1.5 hover:text-ink" onClick={() => choose("platform")}>
+              <ShieldCheck className="h-4 w-4" /> Linx School staff
+            </button>
+          </>
+        )}
+      </div>
 
-          {SHOW_DEMO ? (
-            <div className="mt-8 rounded-2xl border border-dashed border-brand-200 bg-white p-4">
-              <p className="mb-2 text-xs font-semibold tracking-wider text-muted uppercase">Demo accounts</p>
-              <div className="flex flex-wrap gap-2">
-                {DEMO.map((d) => (
-                  <button
-                    key={d.label}
-                    type="button"
-                    onClick={() => { choose(d.kind); setValues(d.values); }}
-                    className="rounded-xl bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-100"
-                  >
-                    {d.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ) : null}
+      {SHOW_DEMO ? (
+        <div className="mt-5 flex flex-wrap items-center gap-1 rounded-2xl border border-dashed border-brand-200 bg-brand-50/50 px-2.5 py-2 [@media(max-height:760px)]:mt-4">
+          <span className="mr-0.5 text-[10px] font-semibold tracking-wider text-muted uppercase">Demo</span>
+          {DEMO.map((d) => (
+            <button
+              key={d.label}
+              type="button"
+              onClick={() => { choose(d.kind); setValues(d.values); }}
+              className="rounded-lg bg-white px-2 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-100 hover:bg-brand-50"
+            >
+              {d.label}
+            </button>
+          ))}
         </div>
-      </section>
-    </div>
+      ) : null}
+    </AuthFrame>
   );
 }

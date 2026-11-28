@@ -64,6 +64,98 @@ export function Robot({ className, waving = true }: { className?: string; waving
   );
 }
 
+/**
+ * Linx peeking over the top edge of a frame, hands gripping the edge. With `shy` it lifts both
+ * hands over its visor (used while someone types a password or PIN). Motion is CSS only and
+ * switches off for people who prefer less motion.
+ */
+export function LinxPeek({ className, shy = false }: { className?: string; shy?: boolean }) {
+  const id = React.useId().replace(/:/g, "");
+  const edge = "#d9d5e8";
+  return (
+    <svg viewBox="0 0 120 112" className={cn("overflow-visible", className)} role="img" aria-label={shy ? "Linx is covering its eyes" : "Linx, your school assistant"}>
+      <defs>
+        <linearGradient id={`${id}-shell`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#e7e4f3" />
+        </linearGradient>
+        <linearGradient id={`${id}-visor`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#2a2540" />
+          <stop offset="1" stopColor="#0f0d1a" />
+        </linearGradient>
+        <linearGradient id={`${id}-spark`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#9b78fb" />
+          <stop offset="1" stopColor="#e879f9" />
+        </linearGradient>
+        <radialGradient id={`${id}-glow`} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#f5d0fe" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#f5d0fe" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      <g className={shy ? undefined : "linx-bob"}>
+        {/* Antenna with a spark for a tip */}
+        <line x1="60" y1="10" x2="60" y2="20" stroke="#cfcadf" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="60" cy="5" r="11" fill={`url(#${id}-glow)`} opacity="0.8" />
+        <path className="linx-twinkle" style={{ transformOrigin: "60px 5px" }} d="M60 -3 Q61.3 3.7 68 5 Q61.3 6.3 60 13 Q58.7 6.3 52 5 Q58.7 3.7 60 -3 Z" fill={`url(#${id}-spark)`} />
+        {/* Head, ears and visor */}
+        <rect x="14" y="20" width="92" height="74" rx="34" fill={`url(#${id}-shell)`} stroke={edge} />
+        <rect x="7" y="46" width="10" height="24" rx="5" fill="#e7e4f3" stroke={edge} />
+        <rect x="103" y="46" width="10" height="24" rx="5" fill="#e7e4f3" stroke={edge} />
+        <rect x="24" y="31" width="72" height="52" rx="24" fill={`url(#${id}-visor)`} />
+        <ellipse cx="42" cy="40" rx="10" ry="4" fill="#ffffff" opacity="0.12" />
+        {shy ? (
+          <>
+            <path d="M39 58 H51" stroke="#c4b5fd" strokeWidth="4" strokeLinecap="round" />
+            <path d="M69 58 H81" stroke="#c4b5fd" strokeWidth="4" strokeLinecap="round" />
+          </>
+        ) : (
+          <>
+            <path d="M39 58 Q45 51 51 58" stroke="#c4b5fd" strokeWidth="4" strokeLinecap="round" fill="none" />
+            <path d="M69 58 Q75 51 81 58" stroke="#c4b5fd" strokeWidth="4" strokeLinecap="round" fill="none" />
+          </>
+        )}
+        <path d={shy ? "M55 71 Q60 68 65 71" : "M55 69 Q60 74 65 69"} stroke="#c4b5fd" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+        <ellipse cx="33" cy="72" rx="5" ry="3" fill="#f0abfc" opacity={shy ? 0.8 : 0.3} />
+        <ellipse cx="87" cy="72" rx="5" ry="3" fill="#f0abfc" opacity={shy ? 0.8 : 0.3} />
+      </g>
+
+      {/* Hands: grip the frame's edge, or rise to cover the eyes */}
+      <g className="linx-hand" style={{ transform: shy ? "translate(12px, -46px) rotate(-10deg)" : "none" }}>
+        <rect x="16" y="96" width="32" height="18" rx="9" fill={`url(#${id}-shell)`} stroke={edge} />
+        <path d="M25 99 V106 M32 99 V106 M39 99 V106" stroke={edge} strokeWidth="1.6" strokeLinecap="round" />
+      </g>
+      <g className="linx-hand" style={{ transform: shy ? "translate(-12px, -46px) rotate(10deg)" : "none" }}>
+        <rect x="72" y="96" width="32" height="18" rx="9" fill={`url(#${id}-shell)`} stroke={edge} />
+        <path d="M81 99 V106 M88 99 V106 M95 99 V106" stroke={edge} strokeWidth="1.6" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * The Linx AI mark: Linx's visor face in a soft squircle, with a twinkling spark for an antenna tip.
+ * The line work follows `currentColor` so it sits in menus like any icon; the spark keeps the brand gradient.
+ */
+export function LinxAiMark({ className }: { className?: string; strokeWidth?: number }) {
+  const id = React.useId().replace(/:/g, "");
+  return (
+    <svg viewBox="0 0 24 24" className={cn("overflow-visible", className)} fill="none" aria-hidden>
+      <defs>
+        <linearGradient id={`${id}-g`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#7c4df6" />
+          <stop offset="1" stopColor="#e879f9" />
+        </linearGradient>
+      </defs>
+      <path d="M12 5.2 V7.2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      <rect x="3.2" y="7.2" width="17.6" height="13.4" rx="6" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M7.9 14.6 Q9.2 13 10.5 14.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M13.5 14.6 Q14.8 13 16.1 14.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path className="linx-twinkle" style={{ transformOrigin: "12px 2.6px" }} d="M12 -0.6 Q12.55 2.05 15.2 2.6 Q12.55 3.15 12 5.8 Q11.45 3.15 8.8 2.6 Q11.45 2.05 12 -0.6 Z" fill={`url(#${id}-g)`} />
+    </svg>
+  );
+}
+
 /** The robot's head alone, as the avatar beside its replies. */
 export function RobotAvatar({ className }: { className?: string }) {
   return (
