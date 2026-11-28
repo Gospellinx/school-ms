@@ -19,6 +19,8 @@ export const config = {
   }),
   /** How often the autopilot checks for fee reminders, reports and follow-ups. 0 turns it off. */
   automationsPollMs: () => Number(process.env.AUTOMATIONS_POLL_MS ?? 5 * 60 * 1000),
+  /** How often due admissions emails (including scheduled follow-ups) are sent. 0 turns the worker off. */
+  admissionsEmailPollMs: () => Number(process.env.ADMISSIONS_EMAIL_POLL_MS ?? process.env.NOTIFICATIONS_POLL_MS ?? 15000),
   /** How often the outbox worker sends queued SMS and WhatsApp messages. 0 turns the worker off. */
   notificationsPollMs: () => Number(process.env.NOTIFICATIONS_POLL_MS ?? 5000),
   paystack: () => ({

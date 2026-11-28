@@ -1,4 +1,8 @@
 import { Module } from '@nestjs/common';
+import { AdmissionsController, PublicSchoolController } from './admissions/admissions.controller';
+import { AdmissionsService } from './admissions/admissions.service';
+import { AdmissionsEmailService } from './admissions/admissions-email.service';
+import { EmailProvider, emailProviderFactory } from './messaging/email.provider';
 import { AttendanceController } from './attendance/attendance.controller';
 import { AttendanceService } from './attendance/attendance.service';
 import { TeachingController } from './teaching/teaching.controller';
@@ -49,7 +53,6 @@ import { LiveService } from './live/live.service';
 import { AutomationsService } from './autopilot/automations.service';
 import { AutopilotController } from './autopilot/autopilot.controller';
 import { PayLinksController } from './autopilot/pay-links.controller';
-import { EmailProvider, emailProviderFactory } from './messaging/email.provider';
 import { AgentController } from './agent/agent.controller';
 import { AgentService } from './agent/agent.service';
 
@@ -84,6 +87,8 @@ import { AgentService } from './agent/agent.service';
     AutopilotController,
     PayLinksController,
     AgentController,
+    AdmissionsController,
+    PublicSchoolController,
   ],
   providers: [
     ResultsService,
@@ -109,6 +114,8 @@ import { AgentService } from './agent/agent.service';
     LiveService,
     AutomationsService,
     AgentService,
+    AdmissionsEmailService,
+    AdmissionsService,
   ],
 })
 export class AppModule {}
