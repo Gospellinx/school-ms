@@ -1,4 +1,4 @@
-import { Activity, BarChart3, BookCheck, BookOpen, Bot, CalendarCheck, CalendarDays, ClipboardList, CreditCard, FileText, GraduationCap, LayoutDashboard, Library, LifeBuoy, MessageSquare, MonitorCheck, School, Settings, ShieldCheck, Sparkles, Target, UserCog, Users, Wallet, Zap, type LucideIcon } from "lucide-react";
+import { Activity, BarChart3, BookCheck, BookOpen, Bot, CalendarCheck, CalendarDays, ClipboardList, CreditCard, FileText, GraduationCap, LayoutDashboard, Library, LifeBuoy, MessageSquare, MonitorCheck, School, Settings, ShieldCheck, Sparkles, Target, UserCog, Users, Wallet, WandSparkles, Zap, type LucideIcon } from "lucide-react";
 
 export type Role = "super-admin" | "admin" | "teacher" | "student" | "parent";
 
@@ -21,6 +21,7 @@ export const roles: Record<Role, RoleConfig> = {
     title: "Super Admin",
     menu: [
       { label: "Dashboard", href: "/super-admin", icon: LayoutDashboard },
+      { label: "Linx AI", href: "/super-admin/agent", icon: WandSparkles },
       { label: "Schools", href: "/super-admin/schools", icon: School },
       { label: "Billing", href: "/super-admin/billing", icon: CreditCard },
       { label: "Question Bank", href: "/super-admin/question-bank", icon: Library },
@@ -32,6 +33,7 @@ export const roles: Record<Role, RoleConfig> = {
     title: "School Admin",
     menu: [
       { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
+      { label: "Linx AI", href: "/admin/agent", icon: WandSparkles },
       { label: "Live Monitor", href: "/admin/live", icon: Activity },
       { label: "Exam Forecast", href: "/admin/forecast", icon: Target },
       { label: "Students", href: "/admin/students", icon: GraduationCap },
@@ -52,6 +54,7 @@ export const roles: Record<Role, RoleConfig> = {
     title: "Teacher",
     menu: [
       { label: "Dashboard", href: "/teacher", icon: LayoutDashboard },
+      { label: "Linx AI", href: "/teacher/agent", icon: WandSparkles },
       { label: "Live Monitor", href: "/teacher/live", icon: Activity },
       { label: "Exam Forecast", href: "/teacher/forecast", icon: Target },
       { label: "My Classes", href: "/teacher/classes", icon: BookOpen },
@@ -69,6 +72,7 @@ export const roles: Record<Role, RoleConfig> = {
     title: "Student",
     menu: [
       { label: "Dashboard", href: "/student", icon: LayoutDashboard },
+      { label: "Linx AI", href: "/student/agent", icon: WandSparkles },
       { label: "My Subjects", href: "/student/subjects", icon: BookOpen },
       { label: "AI Tutor", href: "/student/tutor", icon: Bot },
       { label: "Exam Prep", href: "/student/prep", icon: Target },
@@ -82,6 +86,7 @@ export const roles: Record<Role, RoleConfig> = {
     title: "Parent",
     menu: [
       { label: "Dashboard", href: "/parent", icon: LayoutDashboard },
+      { label: "Linx AI", href: "/parent/agent", icon: WandSparkles },
       { label: "Results", href: "/parent/results", icon: FileText },
       { label: "Exam Forecast", href: "/parent/forecast", icon: Target },
       { label: "Fees & Payments", href: "/parent/fees", icon: Wallet },

@@ -50,6 +50,8 @@ import { AutomationsService } from './autopilot/automations.service';
 import { AutopilotController } from './autopilot/autopilot.controller';
 import { PayLinksController } from './autopilot/pay-links.controller';
 import { EmailProvider, emailProviderFactory } from './messaging/email.provider';
+import { AgentController } from './agent/agent.controller';
+import { AgentService } from './agent/agent.service';
 
 @Module({
   imports: [DbModule, AuthModule],
@@ -81,6 +83,7 @@ import { EmailProvider, emailProviderFactory } from './messaging/email.provider'
     LiveController,
     AutopilotController,
     PayLinksController,
+    AgentController,
   ],
   providers: [
     ResultsService,
@@ -105,6 +108,7 @@ import { EmailProvider, emailProviderFactory } from './messaging/email.provider'
     InsightsService,
     LiveService,
     AutomationsService,
+    AgentService,
   ],
 })
 export class AppModule {}

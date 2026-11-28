@@ -11,7 +11,8 @@ import { aiUsage, schools } from '../db/schema';
 interface AiRequestBase {
   /** Recorded in ai_usage, e.g. prep_plan, explain, tutor, kb_answer, kb_transcribe. */
   feature: string;
-  schoolId: string;
+  /** The school whose allowance pays for the call. Left out only for the platform team's own assistant. */
+  schoolId?: string;
   studentId?: string;
   staffId?: string;
   system: string;
@@ -103,7 +104,7 @@ export class AiService {
   // ------------------------------------------------------------ Calls
 
   private async call(req: AiRequestBase, messages: Anthropic.Beta.BetaMessageParam[], format?: Record<string, unknown>) {
-    await this.assertBudget(req.schoolId);
+    if (req.schoolId) await this.assertBudget(req.schoolId);
     const model = req.model ?? config.ai().model;
     let response: Anthropic.Beta.BetaMessage;
     try {
@@ -126,10 +127,12 @@ export class AiService {
       throw err;
     }
 
-    await this.dbs
-      .withSchool(req.schoolId, (tx) =>
+    const schoolId = req.schoolId;
+    if (!schoolId) this.logger.log(`Platform AI call (${req.feature}): ${response.usage.input_tokens} in, ${response.usage.output_tokens} out`);
+    else await this.dbs
+      .withSchool(schoolId, (tx) =>
         tx.insert(aiUsage).values({
-          schoolId: req.schoolId,
+          schoolId,
           feature: req.feature,
           studentId: req.studentId,
           staffId: req.staffId,
