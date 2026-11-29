@@ -1,3 +1,4 @@
+import type { AgentProposal } from './agent.actions';
 import { AGENT_PAGES, pagesFor, Portal, Topic, topicsFor } from './agent.pages';
 
 /** Live figures for one signed-in user, grouped by topic. Each line is one plain sentence. */
@@ -23,6 +24,8 @@ export interface AgentReply {
   followUps: string[];
   /** ai: written by Claude; offline: built from the facts without AI; safety: a fixed reply. */
   source: 'ai' | 'offline' | 'safety';
+  /** Changes waiting for the user to confirm (staff only). Nothing is saved until they do. */
+  proposals?: AgentProposal[];
 }
 
 const TOPIC_TITLE: Record<Topic, string> = {
