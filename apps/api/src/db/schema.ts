@@ -1024,6 +1024,8 @@ export const tenantTables = [
   'application_events',
   'applicant_exam_attempts',
   'email_outbox',
+  'agent_files',
+  'agent_actions',
 ] as const;
 
 /**
@@ -1152,3 +1154,64 @@ export const payLinks = pgTable('pay_links', {
     .references(() => invoices.id, { onDelete: 'cascade' }),
   createdAt: createdAt(),
 });
+
+// ---------------------------------------------------------------- Linx AI: files, voice notes and confirmed changes
+
+export const agentFileKind = pgEnum('agent_file_kind', ['image', 'pdf', 'document', 'spreadsheet', 'text', 'audio']);
+
+/**
+ * A file or voice note someone gave Linx AI in chat. Kept so the assistant can read it again in
+ * later turns, and so a change made from it can be traced back to the file. `owner` is
+ * "staff:<id>", "parent:<id>" or "student:<id>": only that person (and school leadership) can open it.
+ */
+export const agentFiles = pgTable(
+  'agent_files',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    owner: text('owner').notNull(),
+    kind: agentFileKind('kind').notNull(),
+    fileName: text('file_name').notNull(),
+    mimeType: text('mime_type').notNull(),
+    sizeBytes: integer('size_bytes').notNull(),
+    data: bytea('data').notNull(),
+    /** Text read from the file (a document's text, or a voice note's transcript). */
+    text: text('text'),
+    /** A spreadsheet's first sheet as rows of cells, header first. */
+    table: jsonb('table').$type<string[][]>(),
+    createdAt: createdAt(),
+  },
+  (t) => [index('agent_files_owner').on(t.schoolId, t.owner, t.createdAt)],
+);
+
+export const agentActionStatus = pgEnum('agent_action_status', ['proposed', 'done', 'cancelled', 'failed']);
+
+/**
+ * A change Linx AI offered to make (enter scores, mark the register, record a payment, add
+ * students). Nothing changes until the person confirms; the row then records who confirmed it,
+ * what was saved and when. This table is the audit log of every change made through Linx AI.
+ */
+export const agentActions = pgTable(
+  'agent_actions',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    owner: text('owner').notNull(),
+    staffId: uuid('staff_id').references(() => staff.id, { onDelete: 'set null' }),
+    type: text('type').notNull(),
+    title: text('title').notNull(),
+    /** Resolved and checked: ids, not names, so confirming runs exactly what was shown. */
+    params: jsonb('params').$type<Record<string, unknown>>().notNull(),
+    /** What the confirm card showed. */
+    preview: jsonb('preview').$type<{ lines: string[]; warnings: string[]; count: number; confirmLabel?: string; href?: string }>().notNull(),
+    /** ai: Claude proposed it; offline: practice mode read it from the message or file. */
+    source: text('source').notNull(),
+    fileId: uuid('file_id').references(() => agentFiles.id, { onDelete: 'set null' }),
+    status: agentActionStatus('status').notNull().default('proposed'),
+    result: jsonb('result').$type<Record<string, unknown>>(),
+    error: text('error'),
+    createdAt: createdAt(),
+    decidedAt: timestamp('decided_at', { withTimezone: true }),
+  },
+  (t) => [index('agent_actions_recent').on(t.schoolId, t.createdAt), index('agent_actions_owner').on(t.schoolId, t.owner)],
+);

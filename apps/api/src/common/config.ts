@@ -39,6 +39,27 @@ export const config = {
     tutorModel: process.env.AI_TUTOR_MODEL ?? process.env.AI_MODEL ?? 'claude-opus-5-5',
     dailyLimitPerStudent: Number(process.env.AI_DAILY_LIMIT_PER_STUDENT ?? 30),
   }),
+  /**
+   * Voice notes in Linx AI. openai or groq transcribe through their speech-to-text APIs (same
+   * request shape); openai can also read replies aloud. Picks a provider from whichever key is set.
+   * Without one, the page falls back to the browser's own dictation and voice.
+   */
+  speech: () => {
+    const provider = (process.env.SPEECH_PROVIDER ?? (process.env.OPENAI_API_KEY ? 'openai' : process.env.GROQ_API_KEY ? 'groq' : 'off')) as
+      | 'openai'
+      | 'groq'
+      | 'log'
+      | 'off';
+    return {
+      provider,
+      apiKey: provider === 'groq' ? process.env.GROQ_API_KEY : process.env.OPENAI_API_KEY,
+      baseUrl: process.env.SPEECH_BASE_URL ?? (provider === 'groq' ? 'https://api.groq.com/openai/v1' : 'https://api.openai.com/v1'),
+      transcribeModel: process.env.SPEECH_TRANSCRIBE_MODEL ?? (provider === 'groq' ? 'whisper-large-v3-turbo' : 'gpt-4o-mini-transcribe'),
+      /** Spoken replies need OpenAI; with Groq or no key the browser reads replies aloud. */
+      ttsModel: process.env.SPEECH_TTS_MODEL ?? 'gpt-4o-mini-tts',
+      voice: process.env.SPEECH_VOICE ?? 'coral',
+    };
+  },
   /** Largest file a teacher can add to the knowledge base. */
   kbMaxUploadBytes: () => Number(process.env.KB_MAX_UPLOAD_MB ?? 15) * 1024 * 1024,
   /** Naira per US dollar, only for showing AI spend in naira. */
