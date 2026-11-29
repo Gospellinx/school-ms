@@ -53,7 +53,6 @@ import { LiveService } from './live/live.service';
 import { AutomationsService } from './autopilot/automations.service';
 import { AutopilotController } from './autopilot/autopilot.controller';
 import { PayLinksController } from './autopilot/pay-links.controller';
-import { EmailProvider, emailProviderFactory } from './messaging/email.provider';
 import { AgentController } from './agent/agent.controller';
 import { AgentService } from './agent/agent.service';
 
@@ -115,7 +114,6 @@ import { AgentService } from './agent/agent.service';
     LiveService,
     AutomationsService,
     AgentService,
-    { provide: EmailProvider, useFactory: emailProviderFactory },
     AdmissionsEmailService,
     AdmissionsService,
   ],

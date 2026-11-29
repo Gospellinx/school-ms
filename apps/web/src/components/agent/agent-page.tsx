@@ -51,9 +51,9 @@ interface Chip {
 }
 
 const TONES = {
-  sun: "from-amber-400 to-orange-500 shadow-orange-500/25",
-  brand: "from-brand-500 to-orchid-400 shadow-brand-500/25",
-  sky: "from-sky-400 to-emerald-400 shadow-sky-500/25",
+  sun: "bg-amber-500",
+  brand: "bg-brand-600",
+  sky: "bg-orchid-400",
 };
 
 const ROLE: Record<AgentPortal, { who: string; cards: StartCard[]; chips: Chip[] }> = {
@@ -257,16 +257,8 @@ export function AgentPage({ portal }: { portal: AgentPortal }) {
   const bubble = home?.highlights[0]?.text ?? "Hey there! Need a hand today?";
 
   return (
-    <div className="relative -mx-1 overflow-hidden rounded-[1.75rem] bg-white shadow-[0_30px_80px_-40px_rgba(74,37,173,0.35)] ring-1 ring-white sm:mx-0 lg:rounded-[2.25rem]">
-      {/* Soft lavender, sky and peach light, like morning through a window */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(60% 50% at 85% 0%, rgba(255,226,196,0.55), transparent 70%), radial-gradient(50% 60% at 100% 70%, rgba(186,206,255,0.55), transparent 70%), radial-gradient(60% 60% at 0% 100%, rgba(217,206,255,0.6), transparent 70%), linear-gradient(180deg, #f7f6ff 0%, #f1f0fb 100%)",
-        }}
-      />
+    <div className="relative -mx-1 overflow-hidden rounded-[1.75rem] bg-white shadow-[0_30px_80px_-40px_rgba(15,26,36,0.25)] ring-1 ring-white sm:mx-0 lg:rounded-[2.25rem]">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-brand-50" />
 
       <div className={cn("relative flex flex-col px-4 py-4 sm:px-8 sm:py-6 lg:px-10", chatting ? "min-h-[calc(100dvh-7rem)]" : "min-h-[calc(100dvh-7rem)] lg:min-h-[calc(100dvh-6.5rem)]")}>
         {/* Top bar */}
@@ -354,9 +346,9 @@ export function AgentPage({ portal }: { portal: AgentPortal }) {
                 <button
                   key={c.tag}
                   onClick={() => send(c.prompt)}
-                  className="group flex flex-col items-start gap-3 rounded-3xl bg-white/95 p-5 text-left shadow-[0_10px_30px_-18px_rgba(22,21,28,0.35)] ring-1 ring-white transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-20px_rgba(74,37,173,0.45)] focus-visible:outline-2 focus-visible:outline-brand-500 sm:min-h-[14.5rem] sm:p-6"
+                  className="group flex flex-col items-start gap-3 rounded-3xl bg-white/95 p-5 text-left shadow-[0_10px_30px_-18px_rgba(22,21,28,0.35)] ring-1 ring-white transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-20px_rgba(15,26,36,0.3)] focus-visible:outline-2 focus-visible:outline-brand-500 sm:min-h-[14.5rem] sm:p-6"
                 >
-                  <span className={cn("flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg", c.tone)}>
+                  <span className={cn("flex h-11 w-11 items-center justify-center rounded-2xl text-white", c.tone)}>
                     <c.icon className="h-5 w-5" strokeWidth={2.2} />
                   </span>
                   <span className="text-[1.05rem] leading-snug font-semibold sm:mt-auto sm:text-[1.2rem]">{c.title}</span>

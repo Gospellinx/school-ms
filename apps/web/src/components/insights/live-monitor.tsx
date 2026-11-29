@@ -27,7 +27,7 @@ function StatusPill({ status, at }: { status: LiveStatus; at: string | null }) {
 }
 
 function Tile({ icon: Icon, label, value, sub, tone = "brand" }: { icon: React.ElementType; label: string; value: string; sub?: string; tone?: "brand" | "green" | "amber" | "orchid" | "sky" }) {
-  const tones = { brand: "bg-brand-50 text-brand-600", green: "bg-emerald-50 text-emerald-600", amber: "bg-amber-50 text-amber-600", orchid: "bg-orchid-100 text-fuchsia-600", sky: "bg-sky-50 text-sky-600" };
+  const tones = { brand: "bg-brand-50 text-brand-600", green: "bg-emerald-50 text-emerald-600", amber: "bg-amber-50 text-amber-600", orchid: "bg-orchid-100 text-orchid-600", sky: "bg-sky-50 text-sky-600" };
   return (
     <div className="rounded-3xl bg-white p-5">
       <span className={cn("flex h-10 w-10 items-center justify-center rounded-2xl", tones[tone])}><Icon className="h-5 w-5" strokeWidth={1.8} /></span>

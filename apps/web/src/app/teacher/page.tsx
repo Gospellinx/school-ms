@@ -58,7 +58,7 @@ export default function TeacherDashboard() {
               />
 
               <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
-                <Card className="bg-gradient-to-b from-orchid-100/70 to-white">
+                <Card className="bg-orchid-100/50">
                   <CardHeader title="Attendance" subtitle="Your classes, last school days" />
                   {d.attendanceTrend.length ? (
                     <BarChart data={d.attendanceTrend.map((t) => ({ label: dayLabel(t.date), value: pct(t.present, t.marked) }))} max={100} unit="percent" height={220} highlight={d.attendanceTrend.length - 1} />

@@ -22,6 +22,20 @@ function messageFrom(body: unknown, fallback: string): string {
   return fallback;
 }
 
+let ending = false;
+
+/**
+ * The session has ended (expired, or the account is gone after a reseed). Clears the cookie
+ * before going to sign in, otherwise the middleware sends the browser straight back to the
+ * portal and the page loops on "Loading...".
+ */
+async function endSession() {
+  if (typeof window === 'undefined' || ending) return;
+  ending = true;
+  await fetch('/session/logout', { method: 'POST' }).catch(() => undefined);
+  window.location.href = '/';
+}
+
 /** Calls the API through this app's /bff proxy. Redirects to login when the session has ended. */
 export async function api<T = unknown>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
   const res = await fetch(`/bff/${path.replace(/^\//, '')}`, {
@@ -31,9 +45,7 @@ export async function api<T = unknown>(path: string, init?: { method?: string; b
   });
   const text = await res.text();
   const body = text ? JSON.parse(text) : null;
-  if (res.status === 401 && typeof window !== 'undefined') {
-    window.location.href = '/';
-  }
+  if (res.status === 401) await endSession();
   if (!res.ok) throw new ApiError(messageFrom(body, `Request failed (${res.status})`), res.status, body);
   return body as T;
 }
@@ -45,7 +57,7 @@ export async function apiUpload<T = unknown>(path: string, file: Blob, query: Re
   const res = await fetch(`/bff/${path.replace(/^\//, '')}?${qs}`, { method: 'POST', headers: { 'content-type': 'application/octet-stream' }, body: file });
   const text = await res.text();
   const body = text ? JSON.parse(text) : null;
-  if (res.status === 401 && typeof window !== 'undefined') window.location.href = '/';
+  if (res.status === 401) await endSession();
   if (!res.ok) throw new ApiError(messageFrom(body, `Upload failed (${res.status})`), res.status, body);
   return body as T;
 }

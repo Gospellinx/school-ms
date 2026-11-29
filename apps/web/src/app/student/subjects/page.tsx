@@ -12,7 +12,7 @@ import { useStudent } from "@/lib/session";
 import { className, type PrepResponse } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const covers = ["from-brand-200 to-brand-400", "from-orchid-200 to-orchid-400", "from-amber-100 to-orange-300", "from-emerald-100 to-emerald-300", "from-sky-100 to-sky-300"];
+const covers = ["bg-brand-200", "bg-orchid-200", "bg-amber-100", "bg-brand-100", "bg-orchid-100"];
 
 export default function Subjects() {
   const me = useStudent();
@@ -30,7 +30,7 @@ export default function Subjects() {
             const score = p?.latestScore ?? null;
             return (
               <Card key={s.id} className="flex flex-col">
-                <div className={cn("relative flex h-24 items-end rounded-2xl bg-gradient-to-br p-4", covers[i % covers.length])}>
+                <div className={cn("relative flex h-24 items-end rounded-2xl p-4", covers[i % covers.length])}>
                   <BookOpen className="absolute top-4 right-4 h-6 w-6 text-white/80" />
                   <Badge tone="gray" className="bg-white/80 text-ink">{s.code}</Badge>
                 </div>

@@ -14,7 +14,7 @@ import { usePlatform } from "@/lib/session";
 import { naira } from "@/lib/format";
 import type { SchoolSummary } from "@/lib/types";
 
-const EXAM_COLORS: Record<string, string> = { waec: "#6a3bf0", neco: "#e879f9", bece: "#f5d0fe", jamb: "#c4b5fd", school: "#ebe5ff" };
+const EXAM_COLORS: Record<string, string> = { waec: "#0b78c2", neco: "#33b872", bece: "#8fc9f2", jamb: "#8fdcb1", school: "#e1f0fc" };
 const EXAM_LABELS: Record<string, string> = { waec: "WAEC", neco: "NECO", bece: "BECE", jamb: "JAMB", school: "School" };
 
 export default function SuperAdminDashboard() {
@@ -53,7 +53,7 @@ export default function SuperAdminDashboard() {
               <StatCard icon={BookOpenCheck} label="Questions in banks" value={String(sum((s) => s.questions))} tone="amber" />
             </div>
             <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
-              <Card className="bg-gradient-to-b from-orchid-100/70 to-white">
+              <Card className="bg-orchid-100/50">
                 <CardHeader title="Students per school" />
                 {schools.length ? <BarChart data={schools.map((s) => ({ label: s.name.replace(/\s*\(.*\)/, ""), value: s.students }))} height={220} /> : <Empty title="No schools yet" />}
               </Card>

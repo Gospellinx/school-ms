@@ -8,15 +8,11 @@ function greeting() {
   return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
 }
 
-/** The big purple welcome card with an overlapping white card on the right. */
+/** The big blue welcome card with an overlapping white card on the right. */
 export function Hero({ name, line, stats, asideTitle, aside }: { name: string; line: string; stats: HeroStat[]; asideTitle?: string; aside?: React.ReactNode }) {
   return (
     <section className={aside ? "relative mb-6 xl:mb-28" : "relative mb-6 lg:mb-8"}>
       <div className="relative rounded-3xl bg-brand-600 p-6 text-white sm:p-9">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
-          <div className="absolute -top-24 -right-10 h-72 w-72 rounded-full bg-brand-500/60 blur-2xl" />
-          <div className="absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-orchid-400/25 blur-3xl" />
-        </div>
         <div className="relative grid gap-8 xl:grid-cols-[1fr_300px]">
           <div className="flex flex-col">
             <h2 className="text-3xl leading-tight font-medium tracking-tight sm:text-5xl" suppressHydrationWarning>

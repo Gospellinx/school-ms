@@ -1,6 +1,6 @@
 import { cn, initials } from "@/lib/utils";
 
-const palette = ["bg-brand-100 text-brand-700", "bg-orchid-100 text-fuchsia-700", "bg-amber-100 text-amber-700", "bg-emerald-100 text-emerald-700", "bg-sky-100 text-sky-700"];
+const palette = ["bg-brand-100 text-brand-700", "bg-orchid-100 text-orchid-600", "bg-amber-100 text-amber-700", "bg-emerald-100 text-emerald-700", "bg-sky-100 text-sky-700"];
 
 export function Avatar({ name, size = 40, className }: { name: string; size?: number; className?: string }) {
   const tone = palette[name.length % palette.length];
