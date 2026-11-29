@@ -44,7 +44,7 @@ export const schools = pgTable('schools', {
   paystackSubaccountCode: text('paystack_subaccount_code'),
   /** When true, parents and students cannot open a report card while that term's fees are owed. */
   withholdResultsForDebt: boolean('withhold_results_for_debt').notNull().default(false),
-  /** Monthly AI spending cap in US cents (Claude bills in dollars). Set by the Linx School team. */
+  /** Monthly AI spending cap in US cents (Claude bills in dollars). Set by the LearnPeak team. */
   aiMonthlyBudgetCents: integer('ai_monthly_budget_cents').notNull().default(10000),
   /** AI tutor messages and explanations a student may use per day; null uses the platform default. */
   aiStudentDailyLimit: integer('ai_student_daily_limit'),
@@ -1029,7 +1029,7 @@ export const tenantTables = [
 ] as const;
 
 /**
- * Linx School platform staff (super admins). Not tied to a school, so there is no row-level
+ * LearnPeak platform staff (super admins). Not tied to a school, so there is no row-level
  * security here; school-scoped transactions (role school_app) cannot read this table.
  */
 export const platformAdmins = pgTable('platform_admins', {
@@ -1155,12 +1155,12 @@ export const payLinks = pgTable('pay_links', {
   createdAt: createdAt(),
 });
 
-// ---------------------------------------------------------------- Linx AI: files, voice notes and confirmed changes
+// ---------------------------------------------------------------- LearnPeak AI: files, voice notes and confirmed changes
 
 export const agentFileKind = pgEnum('agent_file_kind', ['image', 'pdf', 'document', 'spreadsheet', 'text', 'audio']);
 
 /**
- * A file or voice note someone gave Linx AI in chat. Kept so the assistant can read it again in
+ * A file or voice note someone gave LearnPeak AI in chat. Kept so the assistant can read it again in
  * later turns, and so a change made from it can be traced back to the file. `owner` is
  * "staff:<id>", "parent:<id>" or "student:<id>": only that person (and school leadership) can open it.
  */
@@ -1187,9 +1187,9 @@ export const agentFiles = pgTable(
 export const agentActionStatus = pgEnum('agent_action_status', ['proposed', 'done', 'cancelled', 'failed']);
 
 /**
- * A change Linx AI offered to make (enter scores, mark the register, record a payment, add
+ * A change LearnPeak AI offered to make (enter scores, mark the register, record a payment, add
  * students). Nothing changes until the person confirms; the row then records who confirmed it,
- * what was saved and when. This table is the audit log of every change made through Linx AI.
+ * what was saved and when. This table is the audit log of every change made through LearnPeak AI.
  */
 export const agentActions = pgTable(
   'agent_actions',

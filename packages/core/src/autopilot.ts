@@ -211,7 +211,7 @@ export const DEFAULT_SEQUENCES: Record<SequenceTrigger, { name: string; steps: S
       {
         offsetDays: 0,
         channels: ['preferred', 'email'],
-        subject: 'Welcome to {{school_name}} on Linx School',
+        subject: 'Welcome to {{school_name}} on LearnPeak',
         body: 'Welcome to {{school_name}}, {{parent_name}}! You can now see {{children}}’s results, fees and attendance at {{portal_link}}. Sign in with your phone number {{parent_phone}}.',
       },
       {

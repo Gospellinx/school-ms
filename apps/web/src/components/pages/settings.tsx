@@ -108,7 +108,7 @@ function Security({ session }: { session: SessionValue }) {
     return <Card className="max-w-3xl"><CardHeader title="Your PIN" subtitle="You sign in with your admission number and the 6-digit PIN on your slip. If you forget it, ask your form teacher or the school office for a new one." /></Card>;
   }
   if (session.portal === "super-admin") {
-    return <Card className="max-w-3xl"><CardHeader title="Password" subtitle="Platform accounts are managed by the Linx School team." /></Card>;
+    return <Card className="max-w-3xl"><CardHeader title="Password" subtitle="Platform accounts are managed by the LearnPeak team." /></Card>;
   }
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

@@ -67,7 +67,7 @@ export default function Apply() {
     }
   }
 
-  const accent = site?.site.accentColor ?? "#6a3bf0";
+  const accent = site?.site.accentColor ?? "#1554c0";
   const chosen = site?.admissions.classes.find((c) => c.id === f.admissionClassId);
 
   return (

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * A password or PIN field with a show/hide toggle. `onShyChange` tells the frame when the secret is
- * being typed out of sight, so Linx can cover its eyes.
+ * being typed out of sight, so Peak can cover its eyes.
  */
 export function PasswordInput({
   onShyChange,

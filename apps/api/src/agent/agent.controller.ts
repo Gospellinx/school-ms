@@ -28,7 +28,7 @@ function schoolUser(u: AgentUser): SchoolUser {
 }
 
 /**
- * Linx AI, the assistant page in every portal. The same routes serve staff, parents, students
+ * LearnPeak AI, the assistant page in every portal. The same routes serve staff, parents, students
  * and the platform team; what the assistant can see (and, for staff, change) depends on who is
  * signed in. Changes are only ever proposed in chat and saved when the person confirms.
  */
@@ -52,7 +52,7 @@ export class AgentController {
     return this.agent.chat(user, parse(chatSchema, body));
   }
 
-  /** Gives Linx AI a file: photo, PDF, Word, Excel, CSV or text. Returns its id to attach to a question. */
+  /** Gives LearnPeak AI a file: photo, PDF, Word, Excel, CSV or text. Returns its id to attach to a question. */
   @Post('files')
   upload(@CurrentUser() user: AgentUser, @Query() q: unknown, @Req() req: Request) {
     const data = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0);
@@ -86,7 +86,7 @@ export class AgentController {
 
   // ------------------------------------------------------------ Changes (staff only)
 
-  /** Changes made through Linx AI: every one for leadership, a teacher's own for teachers. */
+  /** Changes made through LearnPeak AI: every one for leadership, a teacher's own for teachers. */
   @ForAudience('staff')
   @Get('actions')
   history(@CurrentUser() user: Principal) {

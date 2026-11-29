@@ -5,7 +5,7 @@ import { config } from '../common/config';
 const MAX_SPEAK_CHARS = 1200;
 
 /**
- * Speech for Linx AI: turns voice notes into text, and (with OpenAI) reads replies aloud.
+ * Speech for LearnPeak AI: turns voice notes into text, and (with OpenAI) reads replies aloud.
  * OpenAI and Groq share the same speech-to-text request, so one client serves both.
  * SPEECH_PROVIDER=log is for tests only: it returns SPEECH_LOG_TRANSCRIPT without calling anyone.
  */

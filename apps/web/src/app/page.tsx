@@ -91,7 +91,7 @@ export default function SignIn() {
 
   return (
     <AuthFrame shy={shy}>
-      <h1 className="text-[2rem] leading-[1.1] font-medium tracking-[-0.03em]">{kind === "platform" ? "Linx School staff" : "Welcome back"}</h1>
+      <h1 className="text-[2rem] leading-[1.1] font-medium tracking-[-0.03em]">{kind === "platform" ? "LearnPeak staff" : "Welcome back"}</h1>
       <p className="mt-1 text-[15px] text-muted">{kind === "platform" ? "Sign in to manage all schools." : "Sign in to your school portal."}</p>
 
       {kind !== "platform" ? (
@@ -175,7 +175,7 @@ export default function SignIn() {
           <>
             {kind === "staff" ? <p>New school? <Link href="/register" className="font-semibold text-brand-600 hover:text-brand-700">Register your school</Link></p> : <span />}
             <button type="button" className="inline-flex items-center gap-1.5 hover:text-ink" onClick={() => choose("platform")}>
-              <ShieldCheck className="h-4 w-4" /> Linx School staff
+              <ShieldCheck className="h-4 w-4" /> LearnPeak staff
             </button>
           </>
         )}

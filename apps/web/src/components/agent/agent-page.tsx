@@ -54,7 +54,7 @@ interface Chip {
 }
 
 const TONES = {
-  sun: "bg-amber-500",
+  sun: "bg-peak-500",
   brand: "bg-brand-600",
   sky: "bg-orchid-400",
 };
@@ -117,15 +117,15 @@ const ROLE: Record<AgentPortal, { who: string; cards: StartCard[]; chips: Chip[]
     ],
   },
   "super-admin": {
-    who: "Linx School team",
+    who: "LearnPeak team",
     cards: [
-      { title: "An overview of every school on Linx, with headline numbers", tag: "Schools", prompt: "Give me a platform summary", icon: School, tone: TONES.sun },
+      { title: "An overview of every school on LearnPeak, with headline numbers", tag: "Schools", prompt: "Give me a platform summary", icon: School, tone: TONES.sun },
       { title: "See which schools have not connected Paystack yet", tag: "Payments", prompt: "Which schools have not connected Paystack?", icon: CreditCard, tone: TONES.brand },
       { title: "Check question bank coverage for WAEC, NECO, JAMB and BECE", tag: "Question bank", prompt: "How big is the question bank?", icon: Library, tone: TONES.sky },
     ],
     chips: [
       { label: "Biggest schools", prompt: "Which school has the most students?", icon: Users },
-      { label: "Fees collected", prompt: "How much in fees has gone through Linx?", icon: Wallet },
+      { label: "Fees collected", prompt: "How much in fees has gone through LearnPeak?", icon: Wallet },
       { label: "Billing", prompt: "What is the billing status?", icon: CreditCard },
       { label: "Summary", prompt: "Give me a platform summary", icon: LayoutDashboard },
     ],
@@ -344,7 +344,7 @@ export function AgentPage({ portal }: { portal: AgentPortal }) {
               <Bot className="h-4 w-4 text-brand-600" />
             </span>
             <span className="truncate">
-              Linx AI <span className="hidden text-muted sm:inline">· {cfg.who}</span>
+              LearnPeak AI <span className="hidden text-muted sm:inline">· {cfg.who}</span>
             </span>
           </div>
           <p className="hidden flex-1 text-center text-sm font-semibold md:block">{home ? longDate(home.today) : ""}</p>
@@ -363,7 +363,7 @@ export function AgentPage({ portal }: { portal: AgentPortal }) {
             {canChange ? (
               <button
                 onClick={() => setLogOpen(true)}
-                aria-label="Changes made with Linx AI"
+                aria-label="Changes made with LearnPeak AI"
                 className="flex h-10 items-center gap-2 rounded-full bg-white px-3 text-sm font-semibold whitespace-nowrap shadow-sm ring-1 ring-line hover:bg-canvas"
               >
                 <History className="h-4 w-4" /> <span className="hidden lg:inline">Changes</span>
@@ -463,8 +463,8 @@ export function AgentPage({ portal }: { portal: AgentPortal }) {
               <p className="mt-4 flex items-start gap-2 text-[13px] text-muted">
                 <Paperclip className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 {canChange
-                  ? `Attach a score sheet, class list or photo, or send a voice note. Linx AI can ${portal === "admin" ? "enter scores, mark registers, record payments and add students" : "enter scores and mark registers"}, and nothing is saved until you confirm.`
-                  : "Attach a photo, PDF or document, or send a voice note, and Linx AI will read it with you."}
+                  ? `Attach a score sheet, class list or photo, or send a voice note. LearnPeak AI can ${portal === "admin" ? "enter scores, mark registers, record payments and add students" : "enter scores and mark registers"}, and nothing is saved until you confirm.`
+                  : "Attach a photo, PDF or document, or send a voice note, and LearnPeak AI will read it with you."}
               </p>
             ) : null}
 
@@ -544,7 +544,7 @@ export function AgentPage({ portal }: { portal: AgentPortal }) {
             {busy ? (
               <div className="flex items-center gap-3">
                 <RobotAvatar />
-                <span className="flex h-11 items-center gap-1.5 rounded-3xl rounded-tl-lg bg-white px-4 shadow-sm" aria-label="Linx AI is thinking">
+                <span className="flex h-11 items-center gap-1.5 rounded-3xl rounded-tl-lg bg-white px-4 shadow-sm" aria-label="LearnPeak AI is thinking">
                   {[0, 1, 2].map((d) => (
                     <span key={d} className="linx-dot h-2 w-2 rounded-full bg-brand-400" style={{ animationDelay: `${d * 0.15}s` }} />
                   ))}
@@ -563,7 +563,7 @@ export function AgentPage({ portal }: { portal: AgentPortal }) {
                 <Database className="h-3.5 w-3.5 shrink-0" />
                 {home?.mode === "practice" ? "Answers from your school’s live records" : "Knows your school’s live records"}
               </span>
-              <span className="hidden shrink-0 sm:inline">{canChange ? "You confirm every change" : "Linx AI"}</span>
+              <span className="hidden shrink-0 sm:inline">{canChange ? "You confirm every change" : "LearnPeak AI"}</span>
             </div>
             <div className="rounded-3xl bg-white p-3 shadow-sm sm:p-4">
               {pending.length ? (
@@ -634,7 +634,7 @@ export function AgentPage({ portal }: { portal: AgentPortal }) {
                     </>
                   ) : null}
                   <label htmlFor="linx-ask" className="sr-only">
-                    Ask Linx AI
+                    Ask LearnPeak AI
                   </label>
                   <textarea
                     id="linx-ask"
@@ -655,7 +655,7 @@ export function AgentPage({ portal }: { portal: AgentPortal }) {
                         void addFiles(e.clipboardData.files);
                       }
                     }}
-                    placeholder={pending.length ? "Say what to do with it…" : "Ask Linx AI anything…"}
+                    placeholder={pending.length ? "Say what to do with it…" : "Ask LearnPeak AI anything…"}
                     className="min-h-11 min-w-0 flex-1 resize-none bg-transparent px-2 py-2.5 text-[15px] outline-none placeholder:text-muted/80"
                   />
                   {canFiles && serverVoice && !draft.trim() ? (

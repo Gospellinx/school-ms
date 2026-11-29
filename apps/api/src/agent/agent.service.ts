@@ -85,7 +85,7 @@ const ROLE_NOTE: Record<Portal, string> = {
   parent:
     'You help a parent follow their own children (listed in the facts): results, attendance, fees and exam readiness. Talk only about these children. Suggest simple ways to support the child at home. For paying fees, point to Fees & Payments.',
   'super-admin':
-    'You help the Linx School team run the platform. You see headline counts per school only, never private records of students, parents or staff.',
+    'You help the LearnPeak team run the platform. You see headline counts per school only, never private records of students, parents or staff.',
 };
 
 const TOPIC_HEADING: Record<Topic, string> = {
@@ -105,7 +105,7 @@ const TOPIC_HEADING: Record<Topic, string> = {
 };
 
 /**
- * Linx AI: one assistant for every portal. It answers from a small, role-scoped set of live
+ * LearnPeak AI: one assistant for every portal. It answers from a small, role-scoped set of live
  * figures (built fresh for each request from the same services the dashboards use) and links to
  * the page where the user can act. With an Anthropic key Claude writes the reply; without one it
  * still answers from the same figures (practice mode). It reads; it never changes records.
@@ -226,7 +226,7 @@ export class AgentService {
     } catch (err) {
       // Out of allowance or the AI is down: still answer from the figures, and say why.
       if (err instanceof HttpException && err.getStatus() !== 429 && err.getStatus() < 500) throw err;
-      this.log.warn(`Linx AI fell back to practice mode: ${(err as Error).message}`);
+      this.log.warn(`LearnPeak AI fell back to practice mode: ${(err as Error).message}`);
       const fallback = await this.offline(user, facts, message, files);
       const why = err instanceof HttpException && err.getStatus() === 429 ? (err as Error).message : 'I could not reach the AI service just now.';
       return { ...fallback, reply: `${why.replace(/\.$/, '')}. Here is what your records show instead.\n\n${fallback.reply}` };
@@ -300,7 +300,7 @@ export class AgentService {
     if (!data.length) throw new BadRequestException('The file is empty');
     if (data.length > AGENT_FILE_MAX_BYTES) throw new PayloadTooLargeException(`Files can be up to ${AGENT_FILE_MAX_BYTES / 1024 / 1024} MB`);
     const type = detectFile(input.fileName, input.mimeType);
-    if (!type || type.kind === 'audio') throw new UnsupportedMediaTypeException(`Linx AI can read ${ACCEPTED_FILES}`);
+    if (!type || type.kind === 'audio') throw new UnsupportedMediaTypeException(`LearnPeak AI can read ${ACCEPTED_FILES}`);
     let read;
     try {
       read = await readAgentFile(data, type.mimeType, type.kind);
@@ -407,7 +407,7 @@ export class AgentService {
       .map(([t, lines]) => `## ${TOPIC_HEADING[t]}\n${lines.map((l) => `- ${l}`).join('\n')}`)
       .join('\n\n');
     return [
-      'You are Linx AI, the assistant inside Linx School, a school management and exam-prep app used by schools in Nigeria.',
+      'You are LearnPeak AI, the assistant inside LearnPeak, a school management and exam-prep app used by schools in Nigeria.',
       `You are talking to ${f.name}${f.schoolName ? ` at ${f.schoolName}` : ''}. Today is ${f.today} (Lagos time).`,
       ROLE_NOTE[f.portal],
       'Rules:',
@@ -444,7 +444,7 @@ export class AgentService {
         if (!subject) return false;
         const [c] = await tx
           .insert(tutorConversations)
-          .values({ schoolId: student.schoolId, studentId: student.studentId, subjectId: subject.id, title: 'Linx AI chat', flagged: true })
+          .values({ schoolId: student.schoolId, studentId: student.studentId, subjectId: subject.id, title: 'LearnPeak AI chat', flagged: true })
           .returning();
         await tx.insert(tutorMessages).values([
           { schoolId: student.schoolId, conversationId: c.id, role: 'student', intent: 'ask', content: cleaned, safety: category },
@@ -576,7 +576,7 @@ export class AgentService {
       const c = base.counts;
       const fees = snap.fees;
       sections.today = [
-        `${num(c.students)} students in ${num(c.classes)} classes, ${num(c.staff)} staff and ${num(c.parents)} parents on Linx.`,
+        `${num(c.students)} students in ${num(c.classes)} classes, ${num(c.staff)} staff and ${num(c.parents)} parents on LearnPeak.`,
         sections.attendance[0],
         ...(fees ? [`Fees today: ${fees.paymentsToday ? `${formatNaira(fees.collectedTodayKobo)} from ${plural(fees.paymentsToday, 'payment')}` : 'no payments yet'}.`] : []),
       ];
@@ -846,8 +846,8 @@ export class AgentService {
       today: todayInLagos(),
       sections: {
         today: [
-          `${plural(per.length, 'school')} on Linx with ${total('students')} students and ${total('staff')} staff.`,
-          `${formatNaira(total('fees'))} in fees collected online through Linx so far.`,
+          `${plural(per.length, 'school')} on LearnPeak with ${total('students')} students and ${total('staff')} staff.`,
+          `${formatNaira(total('fees'))} in fees collected online through LearnPeak so far.`,
           `${per.length - noPaystack.length} of ${per.length} schools have connected Paystack.`,
         ],
         schools: [...per]

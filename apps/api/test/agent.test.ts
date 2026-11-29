@@ -57,7 +57,7 @@ describe('topic matching', () => {
   });
 });
 
-describe('Linx AI assistant in every portal', () => {
+describe('LearnPeak AI assistant in every portal', () => {
   const ctx: Record<string, string> = {};
 
   it('sets up a school with a teacher, a student with a parent, a bill and a register', async () => {
@@ -147,7 +147,7 @@ describe('Linx AI assistant in every portal', () => {
 
   it('gives the platform team counts across schools', async () => {
     const r = (await http.post('/api/agent/chat').set(auth(ctx.platform)).send({ message: 'Give me a platform summary' }).expect(201)).body;
-    expect(r.reply).toMatch(/\d+ schools? on Linx/);
+    expect(r.reply).toMatch(/\d+ schools? on LearnPeak/);
     await http.post('/api/agent/chat').set(auth(ctx.platform)).send({ message: '' }).expect(400);
   });
 });

@@ -42,9 +42,9 @@ export default function AdminDashboard() {
         const progress = progressByClass(d);
         const slices = fees
           ? [
-              { label: "Paid", value: fees.paid, color: "#0b78c2" },
-              { label: "Part paid", value: fees.partPaid, color: "#33b872" },
-              { label: "Owing", value: fees.unpaid, color: "#c2e1f9" },
+              { label: "Paid", value: fees.paid, color: "#1554c0" },
+              { label: "Part paid", value: fees.partPaid, color: "#ff8c38" },
+              { label: "Owing", value: fees.unpaid, color: "#c2d4fb" },
             ]
           : [];
         return (

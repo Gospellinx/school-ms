@@ -30,10 +30,10 @@ function Dashboard() {
   const s = att.data?.summary;
   const slices = s
     ? [
-        { label: "Present", value: s.present, color: "#0b78c2" },
-        { label: "Late", value: s.late, color: "#33b872" },
-        { label: "Absent", value: s.absent, color: "#c2e1f9" },
-        ...(s.excused ? [{ label: "Excused", value: s.excused, color: "#ebe5ff" }] : []),
+        { label: "Present", value: s.present, color: "#1554c0" },
+        { label: "Late", value: s.late, color: "#ff8c38" },
+        { label: "Absent", value: s.absent, color: "#c2d4fb" },
+        ...(s.excused ? [{ label: "Excused", value: s.excused, color: "#e2f6ec" }] : []),
       ]
     : [];
   const attended = s ? s.present + s.late : 0;

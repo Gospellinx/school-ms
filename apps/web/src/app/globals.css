@@ -1,30 +1,44 @@
 @import "tailwindcss";
 
 @theme {
-  /* Helvetica Neue from the device (see "Linx Sans" below); Arial elsewhere. Not bundled: it is a licensed font. */
-  --font-sans: "Linx Sans", Arial, sans-serif;
+  /* Helvetica Neue from the device (see "Brand Sans" below); Arial elsewhere. Not bundled: it is a licensed font. */
+  --font-sans: "Brand Sans", Arial, sans-serif;
 
-  /* Brand: light blue. White text on brand-600 is 4.7:1. */
-  --color-brand-50: #f0f8ff;
-  --color-brand-100: #e1f0fc;
-  --color-brand-200: #c2e1f9;
-  --color-brand-300: #8fc9f2;
-  --color-brand-400: #52aceb;
-  --color-brand-500: #2491de;
-  --color-brand-600: #0b78c2;
-  --color-brand-700: #0a619c;
-  --color-brand-800: #0c5080;
-  --color-brand-900: #0f4269;
+  /* Brand: LearnPeak royal blue. brand-900 is the deep blue of "learn" in the wordmark, brand-600
+     the royal blue of "peak". White text on brand-600 is 6.9:1. */
+  --color-brand-50: #eff4ff;
+  --color-brand-100: #dfe8fd;
+  --color-brand-200: #c2d4fb;
+  --color-brand-300: #8fb4f5;
+  --color-brand-400: #5b8bec;
+  --color-brand-500: #2f68dc;
+  --color-brand-600: #1554c0;
+  --color-brand-700: #12459e;
+  --color-brand-800: #0f3a84;
+  --color-brand-900: #0b2e6b;
 
-  /* Accent: green (the token keeps its old name to avoid churn). */
-  --color-orchid-100: #e3f7ec;
-  --color-orchid-200: #c4eed6;
-  --color-orchid-300: #8fdcb1;
-  --color-orchid-400: #33b872;
-  --color-orchid-600: #15803d;
+  /* Accent: green, the dot in the logo (the student). The token keeps its old name to avoid churn. */
+  --color-orchid-100: #e2f6ec;
+  --color-orchid-200: #c0ebd5;
+  --color-orchid-300: #86d9ae;
+  --color-orchid-400: #2dbe77;
+  --color-orchid-500: #0e9f5b;
+  --color-orchid-600: #0e7a45;
 
-  --color-canvas: #f5f8fb;
-  --color-ink: #0f1a24;
+  /* Highlight: bright orange, used sparingly next to the blue and green (one highlight per view:
+     a key word, a "new" tag, a top result). Text on white uses peak-700 (5.1:1); peak-500 is for
+     fills and large text only. */
+  --color-peak-50: #fff5ed;
+  --color-peak-100: #ffe8d6;
+  --color-peak-200: #ffcba3;
+  --color-peak-300: #ffa766;
+  --color-peak-400: #ff8c38;
+  --color-peak-500: #ff7a1a;
+  --color-peak-600: #e86200;
+  --color-peak-700: #b84c00;
+
+  --color-canvas: #f3f5f9;
+  --color-ink: #0b1a33;
   --color-muted: #5b6876;
   --color-line: #e3e9ef;
 
@@ -34,18 +48,18 @@
 }
 
 /*
- * "Linx Sans" is Helvetica Neue taken from the device, one exact face per weight. Asking for the
+ * "Brand Sans" is Helvetica Neue taken from the device, one exact face per weight. Asking for the
  * family by name lets the system pick any face it likes, and machines with big Helvetica
  * collections can hand back an outline or condensed cut for bold. Where none is installed
  * (most Windows and Android), these faces fail and Arial is used instead.
  */
-@font-face { font-family: "Linx Sans"; font-weight: 300; src: local("Helvetica Neue Light"), local("HelveticaNeue-Light"); }
-@font-face { font-family: "Linx Sans"; font-weight: 400; src: local("Helvetica Neue"), local("HelveticaNeue"), local("HelveticaNeue-Roman"), local("Helvetica Neue Roman"); }
-@font-face { font-family: "Linx Sans"; font-weight: 500; src: local("Helvetica Neue Medium"), local("HelveticaNeue-Medium"); }
-@font-face { font-family: "Linx Sans"; font-weight: 600 700; src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"); }
-@font-face { font-family: "Linx Sans"; font-weight: 800 900; src: local("Helvetica Neue Heavy"), local("HelveticaNeue-Heavy"), local("Helvetica Neue Black"), local("HelveticaNeue-Black"); }
-@font-face { font-family: "Linx Sans"; font-weight: 400; font-style: italic; src: local("Helvetica Neue Italic"), local("HelveticaNeue-Italic"); }
-@font-face { font-family: "Linx Sans"; font-weight: 600 700; font-style: italic; src: local("Helvetica Neue Bold Italic"), local("HelveticaNeue-BoldItalic"); }
+@font-face { font-family: "Brand Sans"; font-weight: 300; src: local("Helvetica Neue Light"), local("HelveticaNeue-Light"); }
+@font-face { font-family: "Brand Sans"; font-weight: 400; src: local("Helvetica Neue"), local("HelveticaNeue"), local("HelveticaNeue-Roman"), local("Helvetica Neue Roman"); }
+@font-face { font-family: "Brand Sans"; font-weight: 500; src: local("Helvetica Neue Medium"), local("HelveticaNeue-Medium"); }
+@font-face { font-family: "Brand Sans"; font-weight: 600 700; src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"); }
+@font-face { font-family: "Brand Sans"; font-weight: 800 900; src: local("Helvetica Neue Heavy"), local("HelveticaNeue-Heavy"), local("Helvetica Neue Black"), local("HelveticaNeue-Black"); }
+@font-face { font-family: "Brand Sans"; font-weight: 400; font-style: italic; src: local("Helvetica Neue Italic"), local("HelveticaNeue-Italic"); }
+@font-face { font-family: "Brand Sans"; font-weight: 600 700; font-style: italic; src: local("Helvetica Neue Bold Italic"), local("HelveticaNeue-BoldItalic"); }
 
 @layer base {
   html { -webkit-tap-highlight-color: transparent; }
@@ -76,14 +90,14 @@
   .lesson-book table, .lesson-book .rounded-xl { break-inside: avoid; }
 }
 
-/* Linx AI mascot: a slow bob and an occasional wave. Off for people who prefer less motion. */
+/* The AI assistant mascot: a slow bob and an occasional wave. Off for people who prefer less motion. */
 @keyframes linx-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 @keyframes linx-wave { 0%, 70%, 100% { transform: rotate(0deg); } 78% { transform: rotate(-14deg); } 86% { transform: rotate(6deg); } 94% { transform: rotate(-10deg); } }
 @keyframes linx-dot { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
 .linx-bob { animation: linx-bob 3.6s ease-in-out infinite; }
 .linx-wave { animation: linx-wave 4.5s ease-in-out infinite; }
 .linx-dot { animation: linx-dot 1.2s ease-in-out infinite; }
-/* Linx's hands slide up to cover its eyes while a password is typed. */
+/* The mascot's hands slide up to cover its eyes while a password is typed. */
 .linx-hand { transform-box: fill-box; transform-origin: center; transition: transform 380ms cubic-bezier(0.34, 1.4, 0.64, 1); }
 /* Sign-in showcase: screenshots cross-fade, the speech bubble pops in. */
 @keyframes linx-pop { from { opacity: 0; transform: translateY(6px) scale(0.96); } to { opacity: 1; transform: none; } }

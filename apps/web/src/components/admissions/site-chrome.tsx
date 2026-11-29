@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { PublicSchool } from "@/lib/admissions";
+import { Wordmark } from "@/components/shell/logo";
 
 function initials(name: string) {
   return name
@@ -44,7 +45,7 @@ export function SiteFooter({ school }: { school: Pick<PublicSchool, "name" | "mo
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>© {new Date().getFullYear()} {school.name}{school.motto ? ` · ${school.motto}` : ""}</p>
-        <p>Website and admissions by <Link href="/" className="font-semibold text-ink">Linx School</Link></p>
+        <p className="flex items-center gap-2">Website and admissions by <Link href="/" aria-label="LearnPeak"><Wordmark className="h-[1.05rem]" /></Link></p>
       </div>
     </footer>
   );

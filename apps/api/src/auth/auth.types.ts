@@ -21,7 +21,7 @@ export interface StudentPrincipal {
   role: 'student';
 }
 
-/** Linx School platform staff (super admin): sees every school, but no school's private records. */
+/** LearnPeak platform staff (super admin): sees every school, but no school's private records. */
 export interface PlatformPrincipal {
   adminId: string;
   role: 'platform';

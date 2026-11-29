@@ -1,11 +1,11 @@
-/* Linx School service worker: lets staff open the app and their score sheets and registers with no connection.
+/* LearnPeak service worker: lets staff open the app and their score sheets and registers with no connection.
  *
  * - App code (/_next/static) never changes at a given URL, so it is served from the cache first.
  * - Pages and API reads (/bff GET) go to the network first and fall back to the last copy on this device.
  * - Writes are never cached here. The page keeps them in an outbox (see src/lib/offline.ts) and sends them when back online.
  * Bump VERSION to drop old caches after a change to this file.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const STATIC = `linx-static-${VERSION}`;
 const PAGES = `linx-pages-${VERSION}`;
 const DATA = `linx-data-${VERSION}`;

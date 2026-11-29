@@ -4,7 +4,7 @@ export const config = {
   messagingProvider: () => process.env.MESSAGING_PROVIDER ?? (process.env.TERMII_API_KEY ? 'termii' : 'log'),
   termii: () => ({
     apiKey: process.env.TERMII_API_KEY,
-    senderId: process.env.TERMII_SENDER_ID ?? 'LinxSchool',
+    senderId: process.env.TERMII_SENDER_ID ?? 'LearnPeak',
     baseUrl: process.env.TERMII_BASE_URL ?? 'https://api.ng.termii.com',
   }),
   email: () => ({
@@ -13,7 +13,7 @@ export const config = {
     brevoApiKey: process.env.BREVO_API_KEY,
     resendApiKey: process.env.RESEND_API_KEY,
     fromAddress: process.env.EMAIL_FROM ?? 'no-reply@linxschool.ng',
-    fromName: process.env.EMAIL_FROM_NAME ?? 'Linx School',
+    fromName: process.env.EMAIL_FROM_NAME ?? 'LearnPeak',
     /** When set, every email goes to this address instead: for trying real keys safely. */
     sandboxTo: process.env.EMAIL_SANDBOX_TO || undefined,
   }),
@@ -30,7 +30,7 @@ export const config = {
     /** Who pays Paystack's charges on split payments: the school's subaccount, or the platform account. */
     feeBearer: (process.env.PAYSTACK_FEE_BEARER ?? 'subaccount') as 'account' | 'subaccount',
     /** Paystack needs an email; parents without one get <guardianId>@<this domain>. */
-    fallbackEmailDomain: process.env.PAYSTACK_FALLBACK_EMAIL_DOMAIN ?? 'parents.linxschool.ng',
+    fallbackEmailDomain: process.env.PAYSTACK_FALLBACK_EMAIL_DOMAIN ?? 'parents.learnpeak.ng',
   }),
   ai: () => ({
     apiKey: process.env.ANTHROPIC_API_KEY,
@@ -40,7 +40,7 @@ export const config = {
     dailyLimitPerStudent: Number(process.env.AI_DAILY_LIMIT_PER_STUDENT ?? 30),
   }),
   /**
-   * Voice notes in Linx AI. openai or groq transcribe through their speech-to-text APIs (same
+   * Voice notes in LearnPeak AI. openai or groq transcribe through their speech-to-text APIs (same
    * request shape); openai can also read replies aloud. Picks a provider from whichever key is set.
    * Without one, the page falls back to the browser's own dictation and voice.
    */

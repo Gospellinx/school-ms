@@ -30,7 +30,7 @@ export default async function SchoolSite({ params }: { params: Promise<{ slug: s
   const data = await load(slug);
   if (!data) notFound();
   const { school, site, sections, admissions } = data;
-  const accent = site.accentColor ?? "#6a3bf0";
+  const accent = site.accentColor ?? "#1554c0";
   const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
   const steps = [
     { icon: ClipboardList, title: "Fill the form", text: "Takes five minutes on your phone." },

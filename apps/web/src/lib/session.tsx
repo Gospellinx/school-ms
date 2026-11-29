@@ -57,7 +57,7 @@ export function sessionUser(s: SessionValue): { name: string; subtitle: string }
         subtitle: [s.me.className, s.me.arm].filter(Boolean).join(' ') || s.me.student.admissionNumber,
       };
     case 'super-admin':
-      return { name: s.me.admin.fullName, subtitle: 'Linx School super admin' };
+      return { name: s.me.admin.fullName, subtitle: 'LearnPeak super admin' };
   }
 }
 

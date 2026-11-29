@@ -208,7 +208,7 @@ const CHANGE_ICON: Record<AgentChangeType, LucideIcon> = {
   add_students: UserPlus,
 };
 
-/** A change Linx AI prepared. Nothing is saved until the user presses confirm. */
+/** A change LearnPeak AI prepared. Nothing is saved until the user presses confirm. */
 export function ProposalCard({ proposal, onChange }: { proposal: AgentProposal; onChange: (p: AgentProposal) => void }) {
   const [busy, setBusy] = React.useState<"confirm" | "cancel" | null>(null);
   const [error, setError] = React.useState<string | null>(null);
@@ -298,14 +298,14 @@ const STATUS_STYLE: Record<AgentProposal["status"], string> = {
 };
 const STATUS_LABEL: Record<AgentProposal["status"], string> = { done: "Saved", proposed: "Not confirmed", cancelled: "Cancelled", failed: "Failed" };
 
-/** Every change made through Linx AI: who asked, what it was and when it was confirmed. */
+/** Every change made through LearnPeak AI: who asked, what it was and when it was confirmed. */
 export function ChangeLog({ open, onClose, leadership }: { open: boolean; onClose: () => void; leadership: boolean }) {
   const { data, error } = useApi<AgentChangeLogEntry[]>(open ? "agent/actions" : null);
   return (
-    <Dialog open={open} onClose={onClose} title="Changes made with Linx AI" subtitle={leadership ? "Everyone’s, newest first. Each was confirmed by the person named." : "Yours, newest first."} wide>
+    <Dialog open={open} onClose={onClose} title="Changes made with LearnPeak AI" subtitle={leadership ? "Everyone’s, newest first. Each was confirmed by the person named." : "Yours, newest first."} wide>
       {error ? <ErrorNote>{error}</ErrorNote> : null}
       {!data && !error ? <p className="text-sm text-muted">Loading…</p> : null}
-      {data && data.length === 0 ? <p className="text-sm text-muted">No changes yet. Ask Linx AI to enter scores, mark a register{leadership ? ", record a payment or add students" : ""}, and they will show here.</p> : null}
+      {data && data.length === 0 ? <p className="text-sm text-muted">No changes yet. Ask LearnPeak AI to enter scores, mark a register{leadership ? ", record a payment or add students" : ""}, and they will show here.</p> : null}
       <ul className="flex flex-col divide-y divide-line">
         {data?.map((a) => {
           const Icon = CHANGE_ICON[a.type];

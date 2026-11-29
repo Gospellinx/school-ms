@@ -26,7 +26,7 @@ It covers setting up the school, scores, broadsheets and report cards, plus pare
   - **Guardrails**: safety screening of student messages with flags for leadership, a monthly AI allowance per school and a daily limit per student, cost logged per feature.
   - **Teaching Assistant** (phase 2): lesson notes and plans from the scheme of work, tests with marking schemes, help marking written answers against a rubric (the teacher confirms every mark before it reaches the score sheet), report remarks for a whole class, and a list of students falling behind.
   - Works without an Anthropic key: the tutor and knowledge base fall back to the school's notes and question bank.
-  - **Linx AI** (`/<portal>/agent`): one assistant page for proprietors, admins, teachers, students, parents and the super admin. It answers questions from a live, role-scoped snapshot of the school's records (fees, registers, score sheets, results, exam forecasts, CBT) and links to the page where the user can act. Claude writes the replies when `ANTHROPIC_API_KEY` is set; without it the assistant runs in practice mode and answers from the same figures. Student messages are screened like the tutor's.
+  - **LearnPeak AI** (`/<portal>/agent`): one assistant page for proprietors, admins, teachers, students, parents and the super admin. It answers questions from a live, role-scoped snapshot of the school's records (fees, registers, score sheets, results, exam forecasts, CBT) and links to the page where the user can act. Claude writes the replies when `ANTHROPIC_API_KEY` is set; without it the assistant runs in practice mode and answers from the same figures. Student messages are screened like the tutor's.
     - **Files**: anyone in a school can attach photos, PDFs, Word, Excel or CSV files (up to 10 MB, kept in `agent_files`, visible only to the person and school leadership). Spreadsheets and documents are read on the server; photos and scans need the AI key.
     - **Changes**: staff can ask it to enter scores (teachers: their own subjects), mark a register, and for leadership record a cash/transfer/POS payment or add students (e.g. from a class list). It shows a card with exactly what will change; nothing is saved until the person confirms, and saving goes through the same checks, alerts and receipts as the normal pages. Every proposal and its outcome is kept in `agent_actions` and shown under **Changes** (everyone's for leadership, their own for teachers). Practice mode understands the common requests ("Enter these as SS 3 A Maths scores", "Record ₦50,000 cash for Ada Obi", "Mark Ada absent").
     - **Voice notes**: record in chat; the server transcribes them (`OPENAI_API_KEY` or `GROQ_API_KEY`) and answers. Replies can be read aloud (OpenAI voice when its key is set, otherwise the browser's voice). Without a speech key, the mic falls back to the browser's own dictation.
@@ -39,9 +39,9 @@ It covers setting up the school, scores, broadsheets and report cards, plus pare
   - **Teacher**: dashboard, my classes, score entry, the daily register, report card comments with an AI draft, and CBT (question bank, tests, results, push scores to a CA column).
   - **Student**: dashboard, subjects, exam prep (practice sets on weak topics, study plan when AI is on), CBT tests with a timer and autosave, a review with explanations, and released report cards.
   - **Parent**: dashboard per child, report cards, attendance day by day, fee bills with Paystack checkout (`/pay/done` confirms the payment), and the messages the school has sent.
-  - **Super admin** (Linx School team): every school with headline numbers, question bank counts, proposed billing and platform users.
+  - **Super admin** (LearnPeak team): every school with headline numbers, question bank counts, proposed billing and platform users.
   - Sign-in sets an httpOnly cookie; middleware keeps each user inside their own portal. Report cards print as A4. Works on phones.
-- **Platform super admin**: a separate login (`/platform/...`) for the Linx School team that can see every school's counts, read inside each school's row-level-security scope.
+- **Platform super admin**: a separate login (`/platform/...`) for the LearnPeak team that can see every school's counts, read inside each school's row-level-security scope.
 
 ## Layout
 
@@ -79,7 +79,7 @@ The seed builds a GCIS-style school (`gcis-demo`): nursery to SS 3, 48 students,
 | Teacher | school `gcis-demo`, `teacher@demo.test` / `demo-password` (form teacher of SS 2 Gold) |
 | Parent | school `gcis-demo`, phone `0803 123 4567` (two children). With no SMS key and outside production, the login code is shown on screen. |
 | Student | school `gcis-demo`, admission number `GCIS/S/001`, PIN `123456` (every demo student has this PIN) |
-| Super admin | "Linx School team sign-in" link, `super@linxschool.test` / `demo-password` |
+| Super admin | "LearnPeak team sign-in" link, `super@linxschool.test` / `demo-password` |
 
 With `NEXT_PUBLIC_SHOW_DEMO_LOGINS=true` the sign-in page shows one-click demo buttons. Leave it off in production.
 
@@ -160,7 +160,7 @@ Copy `apps/api/.env.example`. Everything runs without keys: messages are logged 
 - **Termii**: `TERMII_API_KEY`, an approved `TERMII_SENDER_ID`, and your account's `TERMII_BASE_URL`. WhatsApp needs a WhatsApp sender set up in Termii.
 - **Email**: the shared email provider (`src/messaging/email.provider.ts`, also used by fee recovery): `BREVO_API_KEY` or `RESEND_API_KEY`, plus `EMAIL_FROM` on a verified sender domain. `EMAIL_SANDBOX_TO` sends every email to one address while you try real keys. Emails go out under each school's name with replies to the school. Without a key they are logged.
 - **Claude**: `ANTHROPIC_API_KEY`. Every AI call is logged in `ai_usage` (tokens and cost per school, student and feature), limited per student per day and by each school's monthly allowance. `AI_TUTOR_MODEL` picks a different model for the tutor chat. `KB_MAX_UPLOAD_MB` caps knowledge base uploads (15 MB), and `USD_NGN_RATE` converts the AI allowance to naira on screen.
-- **Speech (Linx AI voice notes)**: `OPENAI_API_KEY` (transcription with `gpt-4o-mini-transcribe` and spoken replies with `gpt-4o-mini-tts`) or `GROQ_API_KEY` (cheaper transcription with `whisper-large-v3-turbo`; replies then use the browser's voice). `SPEECH_PROVIDER` picks one when both are set; `SPEECH_TRANSCRIBE_MODEL`, `SPEECH_TTS_MODEL` and `SPEECH_VOICE` override the defaults.
+- **Speech (LearnPeak AI voice notes)**: `OPENAI_API_KEY` (transcription with `gpt-4o-mini-transcribe` and spoken replies with `gpt-4o-mini-tts`) or `GROQ_API_KEY` (cheaper transcription with `whisper-large-v3-turbo`; replies then use the browser's voice). `SPEECH_PROVIDER` picks one when both are set; `SPEECH_TRANSCRIBE_MODEL`, `SPEECH_TTS_MODEL` and `SPEECH_VOICE` override the defaults.
 
 ## Next
 

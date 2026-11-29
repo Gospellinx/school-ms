@@ -80,7 +80,7 @@ function Status() {
     }
   }
 
-  const accent = data?.accentColor ?? "#6a3bf0";
+  const accent = data?.accentColor ?? "#1554c0";
   const a = data?.application;
   const now = Date.now();
 

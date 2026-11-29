@@ -14,7 +14,7 @@ import type { AdmissionClass, EntranceExam, SiteSettings } from "@/lib/admission
 
 type Site = NonNullable<SiteSettings["site"]>;
 const EMPTY: Site = {
-  published: false, tagline: "", about: "", heroImageUrl: "", logoUrl: "", accentColor: "#6a3bf0", highlights: [], gallery: [], whatsapp: "", mapUrl: "",
+  published: false, tagline: "", about: "", heroImageUrl: "", logoUrl: "", accentColor: "#1554c0", highlights: [], gallery: [], whatsapp: "", mapUrl: "",
   admissionsOpen: false, admissionSession: "", applicationFeeKobo: 0, admissionInstructions: "", admissionsEmail: "",
 };
 
@@ -73,7 +73,7 @@ export default function Website() {
                 <div><Label>Tagline</Label><Input value={s.tagline ?? ""} onChange={(e) => set("tagline", e.target.value)} placeholder="Excellence in Learning and Character" /></div>
                 <div><Label>About the school</Label><Textarea rows={6} value={s.about ?? ""} onChange={(e) => set("about", e.target.value)} placeholder="Who you are, what makes the school special. Leave a blank line between paragraphs." /></div>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div><Label>Brand colour</Label><div className="flex gap-2"><input type="color" aria-label="Pick colour" value={s.accentColor ?? "#6a3bf0"} onChange={(e) => set("accentColor", e.target.value)} className="h-10 w-12 rounded-xl border border-line" /><Input value={s.accentColor ?? ""} onChange={(e) => set("accentColor", e.target.value)} /></div></div>
+                  <div><Label>Brand colour</Label><div className="flex gap-2"><input type="color" aria-label="Pick colour" value={s.accentColor ?? "#1554c0"} onChange={(e) => set("accentColor", e.target.value)} className="h-10 w-12 rounded-xl border border-line" /><Input value={s.accentColor ?? ""} onChange={(e) => set("accentColor", e.target.value)} /></div></div>
                   <div><Label>WhatsApp number</Label><Input value={s.whatsapp ? (s.whatsapp.startsWith("234") ? `0${s.whatsapp.slice(3)}` : s.whatsapp) : ""} onChange={(e) => set("whatsapp", e.target.value)} placeholder="0803 123 4567" /></div>
                   <div><Label>Logo image link</Label><Input value={s.logoUrl ?? ""} onChange={(e) => set("logoUrl", e.target.value)} placeholder="https://…" /></div>
                   <div><Label>Banner photo link</Label><Input value={s.heroImageUrl ?? ""} onChange={(e) => set("heroImageUrl", e.target.value)} placeholder="https://…" /></div>
