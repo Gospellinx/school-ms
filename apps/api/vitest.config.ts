@@ -18,6 +18,7 @@ export default defineConfig({
       MESSAGING_PROVIDER: 'log',
       PAYSTACK_SECRET_KEY: 'sk_test_fake',
       ANTHROPIC_API_KEY: '',
+      SPEECH_PROVIDER: 'off',
     },
     testTimeout: 20000,
     hookTimeout: 30000,

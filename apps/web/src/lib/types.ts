@@ -899,6 +899,50 @@ export interface AgentHome {
   allowance: { usedPct: number } | null;
   highlights: { text: string; href?: string }[];
   suggestions: string[];
+  /** Changes Linx AI can make for this user once they confirm. Empty for parents, students and the platform team. */
+  canChange: AgentChangeType[];
+  /** Null for the platform team (files belong to a school). */
+  files: { accept: string; maxBytes: number } | null;
+  /** server: voice notes are transcribed / replies spoken by the school's speech service; browser: the browser's own. */
+  voice: { transcribe: "server" | "browser"; speak: "server" | "browser" };
+}
+
+export type AgentChangeType = "enter_scores" | "mark_attendance" | "record_payment" | "add_students";
+
+export interface AgentFile {
+  id: string;
+  fileName: string;
+  kind: "image" | "pdf" | "document" | "spreadsheet" | "text" | "audio";
+  sizeBytes: number;
+  summary: string;
+  readable: boolean;
+}
+
+/** A change waiting for the user to confirm, or its outcome. */
+export interface AgentProposal {
+  id: string;
+  type: AgentChangeType;
+  title: string;
+  lines: string[];
+  warnings: string[];
+  count: number;
+  confirmLabel: string;
+  status: "proposed" | "done" | "cancelled" | "failed";
+  outcome?: string;
+  href?: string;
+}
+
+export interface AgentChangeLogEntry {
+  id: string;
+  type: AgentChangeType;
+  title: string;
+  status: AgentProposal["status"];
+  count: number;
+  source: "ai" | "offline";
+  by: string;
+  createdAt: string;
+  decidedAt: string | null;
+  outcome?: string;
 }
 
 export interface AgentAction {
@@ -911,4 +955,5 @@ export interface AgentReply {
   actions: AgentAction[];
   followUps: string[];
   source: "ai" | "offline" | "safety";
+  proposals?: AgentProposal[];
 }

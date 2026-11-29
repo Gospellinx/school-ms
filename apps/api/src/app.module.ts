@@ -55,6 +55,8 @@ import { AutopilotController } from './autopilot/autopilot.controller';
 import { PayLinksController } from './autopilot/pay-links.controller';
 import { AgentController } from './agent/agent.controller';
 import { AgentService } from './agent/agent.service';
+import { AgentActionsService } from './agent/agent.actions';
+import { SpeechService } from './agent/speech.service';
 
 @Module({
   imports: [DbModule, AuthModule],
@@ -114,6 +116,8 @@ import { AgentService } from './agent/agent.service';
     LiveService,
     AutomationsService,
     AgentService,
+    AgentActionsService,
+    SpeechService,
     AdmissionsEmailService,
     AdmissionsService,
   ],

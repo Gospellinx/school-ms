@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 type Cells = Record<string, Record<string, string>>;
 
 /** Shrinks a phone photo (often 4–12 MB) to about 2000 px on the long side, as JPEG: clear enough to read, quick to send on 3G. */
-async function shrink(file: File, maxSide = 2000): Promise<Blob> {
+export async function shrink(file: File, maxSide = 2000): Promise<Blob> {
   const bitmap = await createImageBitmap(file).catch(() => null);
   if (!bitmap) return file;
   const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
