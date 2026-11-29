@@ -26,7 +26,7 @@ function NavLink({ item, active, onNavigate }: { item: NavItem; active: boolean;
   );
 }
 
-const TONES = ["bg-brand-600", "bg-orange-500", "bg-emerald-500", "bg-orchid-400", "bg-sky-500"];
+const TONES = ["bg-brand-600", "bg-peak-500", "bg-orchid-500", "bg-brand-900", "bg-brand-400"];
 
 /** The small list under the menu: the parent's children, the student's subjects, the staff member's school. */
 function groupFor(session: SessionValue): { label: string; items: { label: string; href?: string }[] } | null {

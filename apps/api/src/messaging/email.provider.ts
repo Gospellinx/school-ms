@@ -22,18 +22,20 @@ export abstract class EmailProvider {
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** A plain, mobile-friendly HTML email: paragraphs, clickable links and a footer naming the school. */
+/** A plain, mobile-friendly HTML email: paragraphs, clickable links, a footer naming the school and the LearnPeak name. */
 export function emailHtml(text: string, footer: string): string {
-  const linkify = (s: string) => s.replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g, (u) => `<a href="${u}" style="color:#4f46e5">${u}</a>`);
+  const linkify = (s: string) => s.replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g, (u) => `<a href="${u}" style="color:#1554c0">${u}</a>`);
   const paragraphs = text
     .split(/\n{2,}/)
     .map((p) => `<p style="margin:0 0 14px">${linkify(escape(p)).replace(/\n/g, '<br>')}</p>`)
     .join('');
   return (
-    '<!doctype html><html><body style="margin:0;background:#f5f5f7;font-family:Arial,Helvetica,sans-serif;color:#1f2937">' +
+    '<!doctype html><html><body style="margin:0;background:#f3f5f9;font-family:Arial,Helvetica,sans-serif;color:#0b1a33">' +
     '<div style="max-width:560px;margin:0 auto;padding:24px 16px">' +
     `<div style="background:#fff;border-radius:12px;padding:24px;font-size:15px;line-height:1.55">${paragraphs}</div>` +
-    `<p style="font-size:12px;color:#6b7280;margin:14px 4px">${escape(footer)}</p>` +
+    `<p style="font-size:12px;color:#3b4a63;margin:14px 4px">${escape(footer)}</p>` +
+    // The LearnPeak wordmark in text, so it shows even when the mail app blocks images.
+    '<p style="margin:6px 4px 0;font-size:15px;font-weight:800;letter-spacing:-0.4px;color:#0b2e6b">learn<span style="color:#1554c0">peak</span><span style="color:#0e9f5b">.</span></p>' +
     '</div></body></html>'
   );
 }
@@ -48,7 +50,7 @@ function recipient(to: string): string {
 }
 
 function footer(e: OutboundEmail) {
-  return `Sent by ${e.fromName ?? config.email().fromName} through Linx School. Reply to this email to reach the school.`;
+  return `Sent by ${e.fromName ?? config.email().fromName} through LearnPeak. Reply to this email to reach the school.`;
 }
 
 /**

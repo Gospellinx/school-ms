@@ -884,7 +884,7 @@ export interface LessonBookOverview {
   }[];
 }
 
-// ------------------------------------------------------------ Linx AI assistant
+// ------------------------------------------------------------ LearnPeak AI assistant
 
 export type AgentPortal = "admin" | "teacher" | "student" | "parent" | "super-admin";
 
@@ -899,7 +899,7 @@ export interface AgentHome {
   allowance: { usedPct: number } | null;
   highlights: { text: string; href?: string }[];
   suggestions: string[];
-  /** Changes Linx AI can make for this user once they confirm. Empty for parents, students and the platform team. */
+  /** Changes LearnPeak AI can make for this user once they confirm. Empty for parents, students and the platform team. */
   canChange: AgentChangeType[];
   /** Null for the platform team (files belong to a school). */
   files: { accept: string; maxBytes: number } | null;

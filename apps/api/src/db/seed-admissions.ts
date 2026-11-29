@@ -66,7 +66,7 @@ export async function seedAdmissions(ctx: AdmissionsSeedContext) {
       'We teach from Nursery to Senior Secondary, preparing children for BECE, WAEC, NECO and JAMB with small classes, ' +
       'caring teachers and a computer-based testing centre.\n\n' +
       'Every child has a personal AI study tutor, sits regular CBT practice, and parents follow results, attendance and fees on their phones.',
-    accentColor: '#1d4ed8',
+    accentColor: '#1554c0',
     highlights: [
       { title: 'Nursery to SS 3', text: 'One campus from the first steps in Nursery to WAEC and JAMB in SS 3.' },
       { title: 'Day and boarding', text: 'Safe, supervised boarding for boys and girls, with day school for families nearby.' },

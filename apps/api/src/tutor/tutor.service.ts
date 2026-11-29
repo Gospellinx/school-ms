@@ -338,7 +338,7 @@ export class TutorService {
       ? `This term's scheme of work for ${p.c.subject}: ${p.scheme.filter((s) => !p.ctx.termNumber || !s.termNumber || s.termNumber === p.ctx.termNumber).map((s) => `Week ${s.week} ${s.topic}`).join('; ')}.`
       : '';
     const system = [
-      `You are the Linx School tutor for ${p.c.subject}. You are talking to ${p.ctx.firstName}, ${LEVEL_NOTE[p.ctx.sectionKind]} Class: ${p.ctx.classLevel ?? 'not set'}.`,
+      `You are the LearnPeak tutor for ${p.c.subject}. You are talking to ${p.ctx.firstName}, ${LEVEL_NOTE[p.ctx.sectionKind]} Class: ${p.ctx.classLevel ?? 'not set'}.`,
       'Teach the Nigerian curriculum (NERDC), and the WAEC, NECO, JAMB and BECE syllabuses where they apply. Use British English, naira and Nigerian names and places in examples.',
       'Rules:',
       '- Use the school’s sources first when they cover the question, and cite them inline as [n]. Never invent a source.',

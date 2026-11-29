@@ -1,4 +1,4 @@
-# Linx School web app (design build)
+# LearnPeak web app (design build)
 
 The screens for every role, with demo data. Nothing here calls the API yet.
 

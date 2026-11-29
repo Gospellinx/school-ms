@@ -31,7 +31,7 @@ export function HelpPage({ role }: { role: Role }) {
           <p className="mt-1 text-sm text-white/85">
             {role === "parent" || role === "student"
               ? "Your school office can help with sign-in, results and fees."
-              : "Contact the Linx School team through your school's account manager."}
+              : "Contact the LearnPeak team through your school's account manager."}
           </p>
         </Card>
       </div>

@@ -1,23 +1,23 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-/** Linx's flat palette: white shell, ink visor, light blue eyes, a green antenna light. */
+/** Peak's flat palette: white shell, ink visor, light blue eyes, a green antenna light. */
 const C = {
   shell: "#ffffff",
   shade: "#eef3f8",
   edge: "#cfdbe6",
-  visor: "#0f1a24",
-  eye: "#8fc9f2",
-  light: "#33b872",
+  visor: "#0b1a33",
+  eye: "#8fb4f5",
+  light: "#2dbe77",
 };
 
 /**
- * Linx, the assistant's mascot: a small robot that peeks over the cards. Drawn in flat SVG so it
+ * Peak, the assistant's mascot: a small robot that peeks over the cards. Drawn in flat SVG so it
  * is crisp on any screen and costs nothing to load on slow connections.
  */
 export function Robot({ className, waving = true }: { className?: string; waving?: boolean }) {
   return (
-    <svg viewBox="0 0 160 150" className={cn("overflow-visible", className)} role="img" aria-label="Linx, your school assistant">
+    <svg viewBox="0 0 160 150" className={cn("overflow-visible", className)} role="img" aria-label="Peak, your school assistant">
       {/* Body, cut off by the card it leans on */}
       <path d="M44 150 C44 118 58 102 80 102 C102 102 116 118 116 150 Z" fill={C.shell} stroke={C.edge} />
       <circle cx="80" cy="128" r="5" fill={C.light} />
@@ -50,13 +50,13 @@ export function Robot({ className, waving = true }: { className?: string; waving
 }
 
 /**
- * Linx peeking over the top edge of a frame, hands gripping the edge. With `shy` it lifts both
+ * Peak peeking over the top edge of a frame, hands gripping the edge. With `shy` it lifts both
  * hands over its visor (used while someone types a password or PIN). Motion is CSS only and
  * switches off for people who prefer less motion.
  */
-export function LinxPeek({ className, shy = false }: { className?: string; shy?: boolean }) {
+export function RobotPeek({ className, shy = false }: { className?: string; shy?: boolean }) {
   return (
-    <svg viewBox="0 0 120 112" className={cn("overflow-visible", className)} role="img" aria-label={shy ? "Linx is covering its eyes" : "Linx, your school assistant"}>
+    <svg viewBox="0 0 120 112" className={cn("overflow-visible", className)} role="img" aria-label={shy ? "Peak is covering its eyes" : "Peak, your school assistant"}>
       <g className={shy ? undefined : "linx-bob"}>
         {/* Antenna with a green light */}
         <line x1="60" y1="8" x2="60" y2="20" stroke={C.edge} strokeWidth="3" strokeLinecap="round" />
@@ -94,10 +94,10 @@ export function LinxPeek({ className, shy = false }: { className?: string; shy?:
 }
 
 /**
- * The Linx AI mark: Linx's visor face in a soft squircle with a green antenna light.
+ * The LearnPeak AI mark: Peak's visor face in a soft squircle with a green antenna light.
  * The line work follows `currentColor` so it sits in menus like any icon.
  */
-export function LinxAiMark({ className }: { className?: string; strokeWidth?: number }) {
+export function AiMark({ className }: { className?: string; strokeWidth?: number }) {
   return (
     <svg viewBox="0 0 24 24" className={cn("overflow-visible", className)} fill="none" aria-hidden>
       <path d="M12 4.4 V7.2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />

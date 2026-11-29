@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { Logo } from "@/components/shell/logo";
-import { LinxPeek } from "@/components/agent/robot";
+import { RobotPeek } from "@/components/agent/robot";
 import { cn } from "@/lib/utils";
 
 /** Real screens from the demo school, captured from the running app (public/auth). */
@@ -52,7 +52,7 @@ function useReducedMotion() {
   return reduced;
 }
 
-/** The light blue panel: headline, a rotating real screenshot with Linx peeking over it, and what we cover. */
+/** The brand panel: headline, a rotating real screenshot with Peak peeking over it, and what we cover. */
 function Showcase({ shy }: { shy: boolean }) {
   const [i, setI] = React.useState(0);
   const [paused, setPaused] = React.useState(false);
@@ -75,14 +75,22 @@ function Showcase({ shy }: { shy: boolean }) {
           <span className="h-1.5 w-1.5 rounded-full bg-orchid-400" /> For Nigerian schools · Nursery to SS 3
         </p>
         <h2 className="mt-3 max-w-xl text-[2.35rem] leading-[1.08] font-medium tracking-[-0.035em] [@media(max-height:760px)]:text-[1.9rem]">
-          The simplest way to run your school.
+          Run your school. Help every student reach their{" "}
+          <span className="relative inline-block">
+            peak
+            {/* Flat orange underline that rises at the end, like the line in the logo */}
+            <svg viewBox="0 0 120 14" className="absolute -bottom-2 left-0 h-[0.32em] w-full" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M3 10 Q60 14 117 3" fill="none" strokeWidth="5" strokeLinecap="round" className="stroke-peak-500" />
+            </svg>
+          </span>
+          .
         </h2>
-        <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[#40566b] [@media(max-height:760px)]:hidden">
+        <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[#3b4a63] [@media(max-height:760px)]:hidden">
           Results, fees, admissions and exam prep in one place. Works on any phone, even on slow data.
         </p>
       </div>
 
-      {/* Screenshot frame. Linx peeks over its top edge and comments on each screen. */}
+      {/* Screenshot frame. Peak peeks over its top edge and comments on each screen. */}
       <div className="relative mt-[7.5rem] min-h-0 flex-1 [@media(max-height:760px)]:mt-[5.9rem]">
         <div className="absolute -top-[5.6rem] right-8 z-20 flex items-end gap-1 xl:right-12 [@media(max-height:760px)]:-top-[4.5rem]">
           <div
@@ -91,7 +99,7 @@ function Showcase({ shy }: { shy: boolean }) {
           >
             {shy ? "I’m not looking. Promise!" : slide.bubble}
           </div>
-          <LinxPeek shy={shy} className="h-[6.6rem] w-auto [@media(max-height:760px)]:h-[5.3rem]" />
+          <RobotPeek shy={shy} className="h-[6.6rem] w-auto [@media(max-height:760px)]:h-[5.3rem]" />
         </div>
         <div className="relative z-10 h-full overflow-hidden rounded-[14px] bg-white shadow-[0_30px_60px_-30px_rgba(15,29,44,0.35)] ring-1 ring-brand-200">
           <div className="flex h-7 items-center gap-1.5 border-b border-line bg-[#f7f9fb] px-3">
@@ -106,7 +114,7 @@ function Showcase({ shy }: { shy: boolean }) {
               <img
                 key={s.src}
                 src={s.src}
-                alt={n === i ? `Linx School screen: ${s.title}` : ""}
+                alt={n === i ? `LearnPeak screen: ${s.title}` : ""}
                 aria-hidden={n !== i}
                 loading={n === 0 ? "eager" : "lazy"}
                 className={cn("absolute inset-0 h-full w-full object-cover object-left-top transition-opacity duration-700", n === i ? "opacity-100" : "opacity-0")}
@@ -120,9 +128,9 @@ function Showcase({ shy }: { shy: boolean }) {
       <div className="relative mt-6 flex items-end justify-between gap-6">
         <div className="min-w-0" aria-live="polite">
           <p className="text-[17px] font-medium tracking-[-0.01em]">{slide.title}</p>
-          <p className="mt-1 line-clamp-1 text-sm text-[#40566b]">{slide.line}</p>
+          <p className="mt-1 line-clamp-1 text-sm text-[#3b4a63]">{slide.line}</p>
         </div>
-        <div className="flex shrink-0 items-center gap-2 pb-1.5 text-[12px] text-[#40566b] tabular-nums">
+        <div className="flex shrink-0 items-center gap-2 pb-1.5 text-[12px] text-[#3b4a63] tabular-nums">
           {SLIDES.map((s, n) => (
             <button
               key={s.src}
@@ -139,11 +147,11 @@ function Showcase({ shy }: { shy: boolean }) {
       {/* What we cover: a truthful strip instead of customer logos */}
       <div className="relative mt-6 grid grid-cols-2 gap-6 border-t border-brand-200 pt-5 text-sm [@media(max-height:700px)]:hidden">
         <div>
-          <p className="text-[11px] tracking-[0.14em] text-[#40566b] uppercase">Built for</p>
+          <p className="text-[11px] tracking-[0.14em] text-[#3b4a63] uppercase">Built for</p>
           <p className="mt-1 font-medium">Nursery · Primary · JSS · SS</p>
         </div>
         <div>
-          <p className="text-[11px] tracking-[0.14em] text-[#40566b] uppercase">Exam prep for</p>
+          <p className="text-[11px] tracking-[0.14em] text-[#3b4a63] uppercase">Exam prep for</p>
           <p className="mt-1 font-medium">WAEC · NECO · JAMB · BECE</p>
         </div>
       </div>
@@ -162,14 +170,14 @@ export function AuthFrame({ children, shy = false }: { children: React.ReactNode
       <div className="relative flex h-full lg:p-4 xl:p-5">
         <div className="flex h-full w-full overflow-hidden bg-white lg:gap-3 lg:rounded-[28px] lg:p-3 lg:shadow-[0_40px_80px_-50px_rgba(15,29,44,0.35)] lg:ring-1 lg:ring-line">
           <div className="flex min-h-0 w-full flex-col lg:w-[46%] lg:max-w-[600px] lg:shrink-0">
-            {/* Phones and tablets: compact header with Linx sitting on its edge */}
+            {/* Phones and tablets: compact header with Peak sitting on its edge */}
             <header className="relative shrink-0 rounded-b-[24px] bg-brand-100 px-5 pt-5 pb-5 lg:hidden">
               <div className="relative flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <Logo />
-                  <p className="mt-2 text-[13px] leading-snug text-[#40566b]">Results, fees and WAEC prep in one place.</p>
+                  <p className="mt-2 text-[13px] leading-snug text-[#3b4a63]">Results, fees and WAEC prep in one place.</p>
                 </div>
-                <LinxPeek shy={shy} className="-mb-9 h-[4.4rem] w-auto shrink-0 self-end" />
+                <RobotPeek shy={shy} className="-mb-9 h-[4.4rem] w-auto shrink-0 self-end" />
               </div>
             </header>
             <div className="hidden px-10 pt-8 lg:block xl:px-14 [@media(max-height:760px)]:pt-5"><Logo /></div>
@@ -180,7 +188,7 @@ export function AuthFrame({ children, shy = false }: { children: React.ReactNode
               </div>
             </div>
 
-            <p className="hidden shrink-0 px-10 pb-6 text-xs text-muted xl:px-14 lg:[@media(min-height:761px)]:block">© {new Date().getFullYear()} Linx School · Made for Nigerian schools</p>
+            <p className="hidden shrink-0 px-10 pb-6 text-xs text-muted xl:px-14 lg:[@media(min-height:761px)]:block">© {new Date().getFullYear()} LearnPeak · Made for Nigerian schools</p>
           </div>
           <Showcase shy={shy} />
         </div>

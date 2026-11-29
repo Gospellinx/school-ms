@@ -23,7 +23,7 @@ const FEATURE: Record<string, string> = {
   lesson_draft: "Lesson notes and plans",
   assessment_draft: "Tests and marking schemes",
   essay_marking: "Marking written answers",
-  agent: "Linx AI assistant",
+  agent: "LearnPeak AI assistant",
 };
 
 const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;

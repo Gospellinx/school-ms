@@ -115,7 +115,7 @@ describe('reading files and requests without AI', () => {
   });
 });
 
-describe('Linx AI uploads, confirmed changes and voice notes', () => {
+describe('LearnPeak AI uploads, confirmed changes and voice notes', () => {
   const ctx: Record<string, string> = {};
 
   it('sets up a school with a teacher, two students with parents and a bill', async () => {

@@ -34,7 +34,7 @@ export interface SchoolSummary {
   publishedResults: number;
 }
 
-/** The Linx School platform (super admin) view across all schools. */
+/** The LearnPeak platform (super admin) view across all schools. */
 @ForAudience('platform')
 @Controller('platform')
 export class PlatformController {

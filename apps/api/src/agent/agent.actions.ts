@@ -282,7 +282,7 @@ const more = (lines: string[]) => (lines.length > PREVIEW_LINES ? [...lines.slic
 const prettyDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-NG', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 /**
- * Changes Linx AI can make, always in two steps: `propose` resolves names to records, checks the
+ * Changes LearnPeak AI can make, always in two steps: `propose` resolves names to records, checks the
  * user may make the change and stores what will happen; `confirm` then saves it through the same
  * services the normal pages use (so every check and alert still applies). Each row of
  * agent_actions is the audit trail: what was proposed, by whom, when it was confirmed, the result.
@@ -332,7 +332,7 @@ export class AgentActionsService {
 
   /** Turns a draft into a stored proposal for the user to confirm, or says plainly why it cannot. */
   async propose(user: Principal, portal: Portal, draft: ActionDraft, meta: { source: 'ai' | 'offline'; fileId?: string }): Promise<AgentProposal | { problem: string }> {
-    if (!ACTIONS_FOR[portal].includes(draft.type)) return { problem: 'Only school leadership can do that through Linx AI.' };
+    if (!ACTIONS_FOR[portal].includes(draft.type)) return { problem: 'Only school leadership can do that through LearnPeak AI.' };
     try {
       const prepared = await this.dbs.withSchool(user.schoolId, (tx) => this.prepare(tx, user, draft));
       const [row] = await this.dbs.withSchool(user.schoolId, (tx) =>
@@ -601,7 +601,7 @@ export class AgentActionsService {
   async confirm(user: Principal, id: string): Promise<AgentProposal> {
     const row = await this.own(user, id);
     if (row.status !== 'proposed') return this.toProposal(row);
-    if (Date.now() - row.createdAt.getTime() > PROPOSAL_TTL_MS) throw new GoneException('This change is more than a day old. Ask Linx AI again so it uses today’s records.');
+    if (Date.now() - row.createdAt.getTime() > PROPOSAL_TTL_MS) throw new GoneException('This change is more than a day old. Ask LearnPeak AI again so it uses today’s records.');
     if (LEADERSHIP_ONLY.includes(row.type as ActionType) && user.role === 'teacher') throw new ForbiddenException('Only school leadership can do that');
 
     // Claim it first, so a double tap cannot save twice.
@@ -638,7 +638,7 @@ export class AgentActionsService {
     return this.toProposal(done);
   }
 
-  /** The audit log: leadership sees every change made through Linx AI; a teacher sees their own. */
+  /** The audit log: leadership sees every change made through LearnPeak AI; a teacher sees their own. */
   async history(user: Principal) {
     return this.dbs.withSchool(user.schoolId, async (tx) => {
       const where = user.role === 'teacher' ? eq(agentActions.owner, ownerOf(user)) : undefined;
@@ -687,7 +687,7 @@ export class AgentActionsService {
         return { ...r };
       }
       case 'record_payment': {
-        const note = ['Recorded through Linx AI', p.note].filter(Boolean).join(': ');
+        const note = ['Recorded through LearnPeak AI', p.note].filter(Boolean).join(': ');
         const r = await this.fees.recordManualPayment(user, p.invoiceId, { amountKobo: p.amountKobo, method: p.method, note });
         return { invoiceId: p.invoiceId, balanceKobo: r.totalKobo - r.paidKobo };
       }

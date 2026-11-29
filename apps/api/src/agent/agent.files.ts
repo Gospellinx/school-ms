@@ -3,7 +3,7 @@ import { extractText } from '../knowledge/extract';
 
 export type AgentFileKind = 'image' | 'pdf' | 'document' | 'spreadsheet' | 'text' | 'audio';
 
-/** Largest file someone can give Linx AI in chat. Photos are shrunk in the browser first. */
+/** Largest file someone can give LearnPeak AI in chat. Photos are shrunk in the browser first. */
 export const AGENT_FILE_MAX_BYTES = 10 * 1024 * 1024;
 /** Rows of a spreadsheet kept and shown to the AI: a big class list or a whole score sheet. */
 export const MAX_TABLE_ROWS = 500;

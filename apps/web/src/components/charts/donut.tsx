@@ -9,7 +9,7 @@ export function Donut({ slices, size = 180, thickness = 26, centerValue, centerL
   return (
     <div className="relative mx-auto" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#f4f1ff" strokeWidth={thickness} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#eff4ff" strokeWidth={thickness} />
         {slices.map((s) => {
           const len = (s.value / total) * c;
           const el = (

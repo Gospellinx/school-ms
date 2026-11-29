@@ -85,7 +85,7 @@ export const AGENT_PAGES: Record<Portal, AgentPage[]> = {
     { href: '/super-admin/schools', label: 'Schools', about: 'every school with headline counts and AI limits', topics: ['schools'] },
     { href: '/super-admin/billing', label: 'Billing', about: 'plans and what schools would pay', topics: ['billing'] },
     { href: '/super-admin/question-bank', label: 'Question Bank', about: 'question counts by exam across schools', topics: ['questions'] },
-    { href: '/super-admin/users', label: 'Platform Users', about: 'Linx School team accounts', topics: [] },
+    { href: '/super-admin/users', label: 'Platform Users', about: 'LearnPeak team accounts', topics: [] },
   ],
 };
 

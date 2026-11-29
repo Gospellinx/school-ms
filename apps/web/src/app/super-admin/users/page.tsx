@@ -13,7 +13,7 @@ export default function Users() {
   const { data, error } = useApi<Admin[]>("platform/admins");
   return (
     <>
-      <PageHeader title="Platform Users" subtitle="The Linx School team. New platform admins are added with the seed or a database script for now." />
+      <PageHeader title="Platform Users" subtitle="The LearnPeak team. New platform admins are added with the seed or a database script for now." />
       <Card>
         <Async data={data} error={error}>
           {(list) => (

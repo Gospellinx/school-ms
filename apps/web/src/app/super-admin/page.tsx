@@ -14,7 +14,7 @@ import { usePlatform } from "@/lib/session";
 import { naira } from "@/lib/format";
 import type { SchoolSummary } from "@/lib/types";
 
-const EXAM_COLORS: Record<string, string> = { waec: "#0b78c2", neco: "#33b872", bece: "#8fc9f2", jamb: "#8fdcb1", school: "#e1f0fc" };
+const EXAM_COLORS: Record<string, string> = { waec: "#1554c0", neco: "#2dbe77", bece: "#ff8c38", jamb: "#8fb4f5", school: "#dfe8fd" };
 const EXAM_LABELS: Record<string, string> = { waec: "WAEC", neco: "NECO", bece: "BECE", jamb: "JAMB", school: "School" };
 
 export default function SuperAdminDashboard() {
@@ -32,7 +32,7 @@ export default function SuperAdminDashboard() {
             <h1 className="mb-5 text-[28px] font-bold tracking-tight sm:text-4xl">Dashboard</h1>
             <Hero
               name={me.admin.fullName}
-              line={`Linx School platform · ${schools.length} schools`}
+              line={`LearnPeak platform · ${schools.length} schools`}
               stats={[
                 { icon: School, value: String(schools.length), label: "Schools" },
                 { icon: GraduationCap, value: sum((s) => s.students).toLocaleString(), label: "Students" },
