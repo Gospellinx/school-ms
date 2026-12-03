@@ -5,6 +5,7 @@ import { Principal } from '../auth/auth.types';
 import { CurrentUser, LEADERSHIP, Public, Roles } from '../auth/decorators';
 import { parse, uuidParam } from '../common/validation';
 import { AdmissionsService } from '../admissions/admissions.service';
+import { BillingService } from '../billing/billing.service';
 import { FeesService } from './fees.service';
 import { PaystackClient } from './paystack.client';
 
@@ -56,6 +57,7 @@ export class FeesController {
     private readonly fees: FeesService,
     private readonly paystack: PaystackClient,
     private readonly admissions: AdmissionsService,
+    private readonly billing: BillingService,
   ) {}
 
   @Roles(...LEADERSHIP)
@@ -146,6 +148,7 @@ export class FeesController {
     const event = req.body as Parameters<AdmissionsService['handleWebhook']>[0] & { data?: { metadata?: { purpose?: string } } };
     // One Paystack account, one webhook: admission form fees are routed to admissions.
     if (AdmissionsService.isAdmissionCharge(event)) return this.admissions.handleWebhook(event);
+    if (BillingService.isSubscriptionCharge(event)) return this.billing.handleWebhook(event);
     return this.fees.handleWebhook(req.body as Parameters<FeesService['handleWebhook']>[0]);
   }
 }

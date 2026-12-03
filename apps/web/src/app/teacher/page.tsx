@@ -13,6 +13,7 @@ import { useApi } from "@/lib/api";
 import { useStaff } from "@/lib/session";
 import { dayLabel, longDate, pct } from "@/lib/format";
 import { className, type Dashboard } from "@/lib/types";
+import { ClockIn } from "@/components/widgets/clock-in";
 
 export default function TeacherDashboard() {
   const me = useStaff();
@@ -27,7 +28,7 @@ export default function TeacherDashboard() {
         return (
           <div className="grid gap-6 2xl:grid-cols-[1fr_340px]">
             <div className="min-w-0">
-              <h1 className="mb-5 text-[28px] font-bold tracking-tight sm:text-4xl">Dashboard</h1>
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><h1 className="text-[28px] font-bold tracking-tight sm:text-4xl">Dashboard</h1><ClockIn /></div>
               <Hero
                 name={me.staff.fullName}
                 line={`${subjects.join(", ") || "No subjects yet"} · ${d.classes.length} classes · ${students} students`}

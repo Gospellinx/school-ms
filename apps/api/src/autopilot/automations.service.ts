@@ -23,6 +23,7 @@ import { todayInLagos } from '../common/access';
 import { config } from '../common/config';
 import { found } from '../common/validation';
 import { Tx } from '../db/client';
+import { PlanService } from '../billing/plan.service';
 import { DbService } from '../db/db.service';
 import {
   attendanceRecords,
@@ -139,8 +140,11 @@ export class AutomationsService implements OnModuleInit, OnModuleDestroy {
     this.running = true;
     try {
       const all = await this.dbs.db.select({ id: schools.id }).from(schools);
+      const plans = new PlanService(this.dbs);
       for (const s of all) {
         try {
+          // Schools whose plan does not include the autopilot are skipped (they can still send reminders by hand).
+          if (!(await plans.effective(s.id)).modules.includes('autopilot')) continue;
           await this.runForSchool(s.id, now);
         } catch (err) {
           this.logger.error(`Autopilot failed for school ${s.id}: ${(err as Error).message}`);

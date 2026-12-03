@@ -29,7 +29,9 @@ export function SiteHeader({ school, logoUrl, admissionsOpen, minimal }: { schoo
           <nav className="flex items-center gap-1 text-sm font-semibold">
             <a href={`/s/${school.slug}#about`} className="hidden rounded-xl px-3 py-2 text-muted hover:text-ink sm:block">About</a>
             <a href={`/s/${school.slug}#admissions`} className="hidden rounded-xl px-3 py-2 text-muted hover:text-ink sm:block">Admissions</a>
-            <a href={`/s/${school.slug}#contact`} className="hidden rounded-xl px-3 py-2 text-muted hover:text-ink sm:block">Contact</a>
+            <Link href={`/s/${school.slug}/results`} className="rounded-xl px-3 py-2 text-muted hover:text-ink">Results</Link>
+            <Link href={`/s/${school.slug}/careers`} className="hidden rounded-xl px-3 py-2 text-muted hover:text-ink md:block">Careers</Link>
+            <a href={`/s/${school.slug}#contact`} className="hidden rounded-xl px-3 py-2 text-muted hover:text-ink lg:block">Contact</a>
             {admissionsOpen ? (
               <Link href={`/s/${school.slug}/apply`} className="rounded-xl px-4 py-2 text-white" style={{ background: "var(--accent)" }}>Apply</Link>
             ) : null}
@@ -40,11 +42,11 @@ export function SiteHeader({ school, logoUrl, admissionsOpen, minimal }: { schoo
   );
 }
 
-export function SiteFooter({ school }: { school: Pick<PublicSchool, "name" | "motto"> }) {
+export function SiteFooter({ school, slug }: { school: Pick<PublicSchool, "name" | "motto">; slug?: string }) {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p>© {new Date().getFullYear()} {school.name}{school.motto ? ` · ${school.motto}` : ""}</p>
+        <p>© {new Date().getFullYear()} {school.name}{school.motto ? ` · ${school.motto}` : ""}{slug ? <> · <Link href={`/s/${slug}/privacy`} className="underline">Privacy</Link></> : null}</p>
         <p className="flex items-center gap-2">Website and admissions by <Link href="/" aria-label="LearnPeak"><Wordmark className="h-[1.05rem]" /></Link></p>
       </div>
     </footer>

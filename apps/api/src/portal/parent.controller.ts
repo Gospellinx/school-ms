@@ -33,7 +33,7 @@ export class ParentController {
       const [g] = await tx.select().from(guardians).where(eq(guardians.id, p.guardianId));
       found(g, 'Parent');
       const [school] = await this.dbs.db
-        .select({ id: schools.id, name: schools.name, motto: schools.motto, phone: schools.phone })
+        .select({ id: schools.id, name: schools.name, motto: schools.motto, phone: schools.phone, slug: schools.slug })
         .from(schools)
         .where(eq(schools.id, p.schoolId));
       const children = await tx

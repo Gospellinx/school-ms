@@ -48,6 +48,14 @@ export const schools = pgTable('schools', {
   aiMonthlyBudgetCents: integer('ai_monthly_budget_cents').notNull().default(10000),
   /** AI tutor messages and explanations a student may use per day; null uses the platform default. */
   aiStudentDailyLimit: integer('ai_student_daily_limit'),
+  /** LearnPeak plan (see `plans`). New schools start on a free trial of every feature. */
+  planKey: text('plan_key').notNull().default('trial'),
+  /** When the free trial ends; after it the school falls back to the free plan until it pays. */
+  trialEndsAt: timestamp('trial_ends_at', { withTimezone: true }),
+  /** The paid plan covers the school until this date. */
+  paidUntil: date('paid_until'),
+  /** The partner (reseller) who brought the school in, if any. */
+  partnerId: uuid('partner_id'),
   createdAt: createdAt(),
 });
 
@@ -979,6 +987,27 @@ export const emailOutbox = pgTable(
 );
 
 export const tenantTables = [
+  'result_pins',
+  'timetable_periods',
+  'timetable_slots',
+  'ledger_entries',
+  'staff_pay',
+  'payroll_runs',
+  'payslips',
+  'job_openings',
+  'job_applications',
+  'staff_clock',
+  'hostels',
+  'hostel_rooms',
+  'hostel_allocations',
+  'library_books',
+  'library_loans',
+  'transport_routes',
+  'transport_assignments',
+  'lessons',
+  'student_points',
+  'consents',
+  'data_requests',
   'staff',
   'sections',
   'academic_sessions',
@@ -1215,3 +1244,443 @@ export const agentActions = pgTable(
   },
   (t) => [index('agent_actions_recent').on(t.schoolId, t.createdAt), index('agent_actions_owner').on(t.schoolId, t.owner)],
 );
+
+// ---------------------------------------------------------------- Platform: plans, partners, shared question bank
+
+/** A LearnPeak price plan. Prices are per student per term and editable by the super admin. */
+export const plans = pgTable('plans', {
+  key: text('key').primaryKey(),
+  name: text('name').notNull(),
+  priceKobo: integer('price_kobo').notNull(),
+  /** Most students the plan allows; null means no limit. */
+  studentLimit: integer('student_limit'),
+  /** What the plan includes, one line each, shown on the pricing page. */
+  features: jsonb('features').$type<string[]>().notNull(),
+  /** Feature keys this plan unlocks (see core PLAN_FEATURES). */
+  modules: jsonb('modules').$type<string[]>().notNull(),
+  highlighted: boolean('highlighted').notNull().default(false),
+  sortOrder: integer('sort_order').notNull().default(0),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** A reseller or agent who signs schools up for a commission. Applications arrive with status 'applied'. */
+export const partners = pgTable('partners', {
+  id: id(),
+  fullName: text('full_name').notNull(),
+  email: text('email').notNull().unique(),
+  phone: text('phone').notNull(),
+  company: text('company'),
+  city: text('city'),
+  /** Referral code schools enter when they register (or ?ref= on the sign-up link). */
+  code: text('code').notNull().unique(),
+  /** Share of a referred school's subscription in its first year, in percent. */
+  commissionPct: integer('commission_pct').notNull().default(30),
+  status: text('status').notNull().default('applied'),
+  createdAt: createdAt(),
+});
+
+/** LearnPeak's shared question bank. Schools copy questions into their own bank for CBT and exam prep. */
+export const bankQuestions = pgTable(
+  'bank_questions',
+  {
+    id: id(),
+    subject: text('subject').notNull(),
+    exam: examTag('exam').notNull(),
+    sectionKind: sectionKind('section_kind'),
+    topic: text('topic').notNull(),
+    body: text('body').notNull(),
+    options: jsonb('options').$type<QuestionOption[]>().notNull(),
+    answer: text('answer').notNull(),
+    explanation: text('explanation'),
+    year: integer('year'),
+    createdAt: createdAt(),
+  },
+  (t) => [index('bank_questions_subject').on(t.subject, t.exam)],
+);
+
+/** A bill from LearnPeak to a school for one term of its plan. Paid online with Paystack. */
+export const subscriptionInvoices = pgTable(
+  'subscription_invoices',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    planKey: text('plan_key').notNull(),
+    periodLabel: text('period_label').notNull(),
+    students: integer('students').notNull(),
+    amountKobo: integer('amount_kobo').notNull(),
+    status: text('status').notNull().default('pending'),
+    reference: text('reference').notNull().unique(),
+    coversUntil: date('covers_until').notNull(),
+    partnerId: uuid('partner_id').references(() => partners.id, { onDelete: 'set null' }),
+    commissionKobo: integer('commission_kobo').notNull().default(0),
+    paidAt: timestamp('paid_at', { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [index('subscription_invoices_school').on(t.schoolId, t.createdAt)],
+);
+
+// ---------------------------------------------------------------- Result-checker scratch cards
+
+/** A printed result-checker card: serial + PIN. Locks to the first student who uses it. */
+export const resultPins = pgTable(
+  'result_pins',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    termId: uuid('term_id')
+      .notNull()
+      .references(() => terms.id, { onDelete: 'cascade' }),
+    batch: text('batch').notNull(),
+    serial: text('serial').notNull(),
+    pin: text('pin').notNull(),
+    usesLeft: integer('uses_left').notNull().default(5),
+    studentId: uuid('student_id').references(() => students.id, { onDelete: 'set null' }),
+    sold: boolean('sold').notNull().default(false),
+    firstUsedAt: timestamp('first_used_at', { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex('result_pin_serial').on(t.schoolId, t.serial), uniqueIndex('result_pin_pin').on(t.schoolId, t.pin), index('result_pins_batch').on(t.schoolId, t.batch)],
+);
+
+// ---------------------------------------------------------------- Timetable
+
+/** The school day's periods (bell times). Breaks have no subject. */
+export const timetablePeriods = pgTable('timetable_periods', {
+  id: id(),
+  schoolId: schoolId(),
+  label: text('label').notNull(),
+  startsAt: text('starts_at').notNull(),
+  endsAt: text('ends_at').notNull(),
+  isBreak: boolean('is_break').notNull().default(false),
+  sortOrder: integer('sort_order').notNull().default(0),
+});
+
+/** One subject in one period on one weekday (1 = Monday) for a class. */
+export const timetableSlots = pgTable(
+  'timetable_slots',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    classId: uuid('class_id')
+      .notNull()
+      .references(() => classes.id, { onDelete: 'cascade' }),
+    day: integer('day').notNull(),
+    periodId: uuid('period_id')
+      .notNull()
+      .references(() => timetablePeriods.id, { onDelete: 'cascade' }),
+    subjectId: uuid('subject_id')
+      .notNull()
+      .references(() => subjects.id, { onDelete: 'cascade' }),
+    teacherId: uuid('teacher_id').references(() => staff.id, { onDelete: 'set null' }),
+  },
+  (t) => [uniqueIndex('timetable_slot_cell').on(t.classId, t.day, t.periodId), index('timetable_slots_teacher').on(t.teacherId, t.day, t.periodId)],
+);
+
+// ---------------------------------------------------------------- Bookkeeping and payroll
+
+/** Money in or out that is not a fee payment (fee payments are counted from `payments`). */
+export const ledgerEntries = pgTable(
+  'ledger_entries',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    kind: text('kind').notNull(),
+    category: text('category').notNull(),
+    amountKobo: integer('amount_kobo').notNull(),
+    occurredOn: date('occurred_on').notNull(),
+    description: text('description'),
+    method: text('method'),
+    reference: text('reference'),
+    source: text('source').notNull().default('manual'),
+    payrollRunId: uuid('payroll_run_id'),
+    createdBy: uuid('created_by').references(() => staff.id, { onDelete: 'set null' }),
+    createdAt: createdAt(),
+  },
+  (t) => [index('ledger_entries_date').on(t.schoolId, t.occurredOn)],
+);
+
+export interface PayLine {
+  name: string;
+  amountKobo: number;
+}
+
+/** A staff member's monthly pay: base salary plus allowances, less deductions. */
+export const staffPay = pgTable(
+  'staff_pay',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    staffId: uuid('staff_id')
+      .notNull()
+      .references(() => staff.id, { onDelete: 'cascade' }),
+    baseKobo: integer('base_kobo').notNull().default(0),
+    allowances: jsonb('allowances').$type<PayLine[]>().notNull().default([]),
+    deductions: jsonb('deductions').$type<PayLine[]>().notNull().default([]),
+    bankName: text('bank_name'),
+    accountNumber: text('account_number'),
+    accountName: text('account_name'),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('staff_pay_staff').on(t.staffId)],
+);
+
+export const payrollRuns = pgTable(
+  'payroll_runs',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    month: text('month').notNull(),
+    status: text('status').notNull().default('draft'),
+    grossKobo: integer('gross_kobo').notNull().default(0),
+    netKobo: integer('net_kobo').notNull().default(0),
+    createdBy: uuid('created_by').references(() => staff.id, { onDelete: 'set null' }),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    paidAt: timestamp('paid_at', { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex('payroll_run_month').on(t.schoolId, t.month)],
+);
+
+export const payslips = pgTable(
+  'payslips',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    runId: uuid('run_id')
+      .notNull()
+      .references(() => payrollRuns.id, { onDelete: 'cascade' }),
+    staffId: uuid('staff_id')
+      .notNull()
+      .references(() => staff.id, { onDelete: 'cascade' }),
+    baseKobo: integer('base_kobo').notNull(),
+    allowances: jsonb('allowances').$type<PayLine[]>().notNull(),
+    deductions: jsonb('deductions').$type<PayLine[]>().notNull(),
+    grossKobo: integer('gross_kobo').notNull(),
+    netKobo: integer('net_kobo').notNull(),
+  },
+  (t) => [uniqueIndex('payslip_run_staff').on(t.runId, t.staffId)],
+);
+
+// ---------------------------------------------------------------- Recruitment and staff clock-in
+
+export const jobOpenings = pgTable('job_openings', {
+  id: id(),
+  schoolId: schoolId(),
+  title: text('title').notNull(),
+  description: text('description').notNull(),
+  employmentType: text('employment_type').notNull().default('Full time'),
+  closesOn: date('closes_on'),
+  status: text('status').notNull().default('open'),
+  createdAt: createdAt(),
+});
+
+export const jobApplications = pgTable(
+  'job_applications',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    openingId: uuid('opening_id')
+      .notNull()
+      .references(() => jobOpenings.id, { onDelete: 'cascade' }),
+    fullName: text('full_name').notNull(),
+    email: text('email').notNull(),
+    phone: text('phone').notNull(),
+    coverNote: text('cover_note'),
+    cvFileName: text('cv_file_name'),
+    cvMimeType: text('cv_mime_type'),
+    cvData: bytea('cv_data'),
+    status: text('status').notNull().default('new'),
+    createdAt: createdAt(),
+  },
+  (t) => [index('job_applications_opening').on(t.openingId, t.createdAt)],
+);
+
+/** Staff sign in and out for the day from their phone. */
+export const staffClock = pgTable(
+  'staff_clock',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    staffId: uuid('staff_id')
+      .notNull()
+      .references(() => staff.id, { onDelete: 'cascade' }),
+    date: date('date').notNull(),
+    clockIn: timestamp('clock_in', { withTimezone: true }).notNull(),
+    clockOut: timestamp('clock_out', { withTimezone: true }),
+  },
+  (t) => [uniqueIndex('staff_clock_day').on(t.staffId, t.date)],
+);
+
+// ---------------------------------------------------------------- Hostel, library, transport
+
+export const hostels = pgTable('hostels', {
+  id: id(),
+  schoolId: schoolId(),
+  name: text('name').notNull(),
+  gender: text('gender').notNull().default('mixed'),
+  warden: text('warden'),
+  wardenPhone: text('warden_phone'),
+});
+
+export const hostelRooms = pgTable('hostel_rooms', {
+  id: id(),
+  schoolId: schoolId(),
+  hostelId: uuid('hostel_id')
+    .notNull()
+    .references(() => hostels.id, { onDelete: 'cascade' }),
+  name: text('name').notNull(),
+  capacity: integer('capacity').notNull(),
+});
+
+export const hostelAllocations = pgTable(
+  'hostel_allocations',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    roomId: uuid('room_id')
+      .notNull()
+      .references(() => hostelRooms.id, { onDelete: 'cascade' }),
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => students.id, { onDelete: 'cascade' }),
+    bed: text('bed'),
+    allocatedAt: timestamp('allocated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('hostel_allocation_student').on(t.studentId)],
+);
+
+export const libraryBooks = pgTable('library_books', {
+  id: id(),
+  schoolId: schoolId(),
+  title: text('title').notNull(),
+  author: text('author'),
+  isbn: text('isbn'),
+  category: text('category'),
+  shelf: text('shelf'),
+  copies: integer('copies').notNull().default(1),
+  createdAt: createdAt(),
+});
+
+/** A borrowing: requested by a student, then lent out and returned. Staff can borrow too. */
+export const libraryLoans = pgTable(
+  'library_loans',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    bookId: uuid('book_id')
+      .notNull()
+      .references(() => libraryBooks.id, { onDelete: 'cascade' }),
+    studentId: uuid('student_id').references(() => students.id, { onDelete: 'cascade' }),
+    staffId: uuid('staff_id').references(() => staff.id, { onDelete: 'cascade' }),
+    status: text('status').notNull(),
+    requestedAt: timestamp('requested_at', { withTimezone: true }).notNull().defaultNow(),
+    borrowedOn: date('borrowed_on'),
+    dueOn: date('due_on'),
+    returnedOn: date('returned_on'),
+  },
+  (t) => [index('library_loans_book').on(t.bookId, t.status)],
+);
+
+export const transportRoutes = pgTable('transport_routes', {
+  id: id(),
+  schoolId: schoolId(),
+  name: text('name').notNull(),
+  vehicle: text('vehicle'),
+  driverName: text('driver_name'),
+  driverPhone: text('driver_phone'),
+  capacity: integer('capacity').notNull().default(18),
+  feeKobo: integer('fee_kobo').notNull().default(0),
+  stops: jsonb('stops').$type<string[]>().notNull().default([]),
+  pickupTime: text('pickup_time'),
+});
+
+export const transportAssignments = pgTable(
+  'transport_assignments',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    routeId: uuid('route_id')
+      .notNull()
+      .references(() => transportRoutes.id, { onDelete: 'cascade' }),
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => students.id, { onDelete: 'cascade' }),
+    stop: text('stop'),
+  },
+  (t) => [uniqueIndex('transport_assignment_student').on(t.studentId)],
+);
+
+// ---------------------------------------------------------------- Lessons and points
+
+/** A video, audio or written lesson for a subject. Videos and audio are links (YouTube, Google Drive and so on). */
+export const lessons = pgTable(
+  'lessons',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    subjectId: uuid('subject_id')
+      .notNull()
+      .references(() => subjects.id, { onDelete: 'cascade' }),
+    /** Only this class sees it; null means every class that takes the subject. */
+    classId: uuid('class_id').references(() => classes.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    kind: text('kind').notNull(),
+    url: text('url'),
+    body: text('body'),
+    minutes: integer('minutes'),
+    published: boolean('published').notNull().default(true),
+    createdBy: uuid('created_by').references(() => staff.id, { onDelete: 'set null' }),
+    createdAt: createdAt(),
+  },
+  (t) => [index('lessons_subject').on(t.subjectId, t.createdAt)],
+);
+
+/** Points a student earned for learning: one row per finished lesson, CBT test or practice. */
+export const studentPoints = pgTable(
+  'student_points',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => students.id, { onDelete: 'cascade' }),
+    source: text('source').notNull(),
+    refId: text('ref_id').notNull(),
+    points: integer('points').notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex('student_points_once').on(t.studentId, t.source, t.refId), index('student_points_student').on(t.studentId, t.createdAt)],
+);
+
+// ---------------------------------------------------------------- NDPA consent and data requests
+
+/** A record of consent under the Nigeria Data Protection Act 2023: who agreed to what, and when. */
+export const consents = pgTable(
+  'consents',
+  {
+    id: id(),
+    schoolId: schoolId(),
+    subjectType: text('subject_type').notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    purpose: text('purpose').notNull(),
+    version: text('version').notNull(),
+    granted: boolean('granted').notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index('consents_subject').on(t.subjectType, t.subjectId, t.purpose)],
+);
+
+/** A parent asking for a copy of their family's data, a correction, or deletion. */
+export const dataRequests = pgTable('data_requests', {
+  id: id(),
+  schoolId: schoolId(),
+  guardianId: uuid('guardian_id')
+    .notNull()
+    .references(() => guardians.id, { onDelete: 'cascade' }),
+  kind: text('kind').notNull(),
+  details: text('details'),
+  status: text('status').notNull().default('open'),
+  response: text('response'),
+  createdAt: createdAt(),
+  resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+});

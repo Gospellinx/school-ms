@@ -1,4 +1,5 @@
 "use client";
+import { ConsentBanner } from "@/components/widgets/consent-banner";
 import { Suspense } from "react";
 import Link from "next/link";
 import { CalendarCheck, FileText, MessageSquare, Wallet } from "lucide-react";
@@ -43,6 +44,7 @@ function Dashboard() {
   return (
     <div className="grid gap-6 2xl:grid-cols-[1fr_340px]">
       <div className="min-w-0">
+        <ConsentBanner />
         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h1 className="text-[28px] font-bold tracking-tight sm:text-4xl">Dashboard</h1>
           <ChildPicker current={child} />

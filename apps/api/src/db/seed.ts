@@ -21,6 +21,7 @@ import { AppModule } from '../app.module';
 import { configureApp } from '../app.setup';
 import { todayInLagos } from '../common/access';
 import { DbService } from './db.service';
+import { seedOperations } from './seed-operations';
 import { seedAdmissions } from './seed-admissions';
 import { seedAiLearning } from './seed-ai';
 import { platformAdmins, schools, students } from './schema';
@@ -479,6 +480,26 @@ async function seedGcis(app: INestApplication, call: ReturnType<typeof client>, 
   // ---- public website and online admissions (JSS 1 with a CBT entrance exam, Primary 1)
   await seedAdmissions({ call, dbs, schoolId, owner, sectionId, subjectIds, rand });
 
+  // ---- operations: question bank, scratch cards, timetable, books, payroll, hostel, library, bus, lessons, consent
+  const parentToken = await call(null, 'POST', 'parent/auth/request-code', { schoolSlug: 'gcis-demo', phone: okafor.parentPhone })
+    .then((r) => (r.devCode ? call(null, 'POST', 'parent/auth/verify', { schoolSlug: 'gcis-demo', phone: okafor.parentPhone, code: r.devCode }) : null))
+    .then((r) => (r?.token as string) ?? null)
+    .catch(() => null);
+  await seedOperations({
+    call,
+    dbs,
+    owner,
+    teacher: teacherTokens.bakare,
+    staffIds,
+    subjectIds,
+    classes,
+    lastTermId: historyTerms[historyTerms.length - 1].id,
+    currentTermId: currentTerm.id,
+    today,
+    chiamakaToken: chiamaka,
+    parentToken,
+  });
+
   return { schoolId, students: Object.values(classes).reduce((n, c) => n + c.roster.length, 0) };
 }
 
@@ -528,6 +549,7 @@ async function seed() {
         `Student      school "gcis-demo", admission number GCIS/S/001 (SS 2, JAMB and WAEC prep), GCIS/T/001 (SS 3), GCIS/J/001 (JSS 3, BECE), PIN ${DEMO_PIN}`,
         'Super admin  super@linxschool.test / demo-password',
         'Website      /s/gcis-demo (admissions open for JSS 1 with a CBT entrance exam, and Primary 1)',
+        'Result check /s/gcis-demo/results with GCIS/S/001 and a PIN from Admin > Scratch & ID Cards (last term)',
       ].join('\n'),
     );
   } finally {

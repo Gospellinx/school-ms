@@ -18,6 +18,11 @@ export default function RegisterSchool() {
   const [slug, setSlug] = React.useState("");
   const [step, setStep] = React.useState(0);
   const [shy, setShy] = React.useState(false);
+  const [ref, setRef] = React.useState("");
+  React.useEffect(() => {
+    const r = new URLSearchParams(window.location.search).get("ref");
+    if (r) setRef(r.toUpperCase());
+  }, []);
   const stepOne = React.useRef<HTMLDivElement>(null);
 
   /** Moves on only when the school fields are valid, showing the browser's own hints otherwise. */
@@ -45,6 +50,7 @@ export default function RegisterSchool() {
       body: JSON.stringify({
         school: { name: str("name"), slug: slug.toLowerCase(), motto: str("motto") || undefined, address: str("address") || undefined },
         owner: { fullName: str("fullName"), email: str("email"), password: String(f.get("password")) },
+        referralCode: ref.trim() || undefined,
       }),
     });
     const body = await res.json().catch(() => ({}));
@@ -110,6 +116,10 @@ export default function RegisterSchool() {
             <div><Label htmlFor="motto">Motto <span className="font-normal text-muted">(optional)</span></Label><Input id="motto" name="motto" className="h-11" /></div>
             <div><Label htmlFor="address">Address <span className="font-normal text-muted">(optional)</span></Label><Input id="address" name="address" className="h-11" /></div>
           </div>
+          <div>
+            <Label htmlFor="ref">Partner code <span className="font-normal text-muted">(optional)</span></Label>
+            <Input id="ref" className="h-11 uppercase" value={ref} onChange={(e) => setRef(e.target.value.toUpperCase())} maxLength={20} placeholder="If an agent introduced you" />
+          </div>
         </div>
 
         <div className={cn("flex flex-col gap-3.5", step !== 1 && "hidden")}>
@@ -134,7 +144,8 @@ export default function RegisterSchool() {
         </div>
       </form>
 
-      <p className="mt-5 text-sm text-muted">
+      <p className="mt-3 text-sm text-muted">Free for 30 days with every feature. <Link href="/pricing" className="font-semibold text-brand-600 hover:text-brand-700">See pricing</Link></p>
+      <p className="mt-2 text-sm text-muted">
         Already have an account? <Link href="/" className="font-semibold text-brand-600 hover:text-brand-700">Sign in</Link>
       </p>
     </AuthFrame>

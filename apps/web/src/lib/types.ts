@@ -21,7 +21,7 @@ export interface StaffMe {
 
 export interface ParentMe {
   parent: { id: string; fullName: string; phone: string; email: string | null; preferredChannel: "sms" | "whatsapp" };
-  school: { id: string; name: string; motto: string | null; phone: string | null };
+  school: { id: string; name: string; motto: string | null; phone: string | null; slug?: string };
   children: { id: string; firstName: string; lastName: string; admissionNumber: string; className: string | null; arm: string | null }[];
 }
 
