@@ -1544,7 +1544,7 @@ export const hostelAllocations = pgTable(
       .notNull()
       .references(() => students.id, { onDelete: 'cascade' }),
     bed: text('bed'),
-    allocatedAt: createdAt(),
+    allocatedAt: timestamp('allocated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [uniqueIndex('hostel_allocation_student').on(t.studentId)],
 );
@@ -1573,7 +1573,7 @@ export const libraryLoans = pgTable(
     studentId: uuid('student_id').references(() => students.id, { onDelete: 'cascade' }),
     staffId: uuid('staff_id').references(() => staff.id, { onDelete: 'cascade' }),
     status: text('status').notNull(),
-    requestedAt: createdAt(),
+    requestedAt: timestamp('requested_at', { withTimezone: true }).notNull().defaultNow(),
     borrowedOn: date('borrowed_on'),
     dueOn: date('due_on'),
     returnedOn: date('returned_on'),

@@ -186,7 +186,7 @@ export class StaffClockController {
   today(@CurrentUser() u: Principal) {
     return this.dbs.withSchool(u.schoolId, async (tx) => {
       const [row] = await tx.select().from(staffClock).where(and(eq(staffClock.staffId, u.staffId), eq(staffClock.date, todayInLagos())));
-      return row ?? null;
+      return { entry: row ?? null };
     });
   }
 
