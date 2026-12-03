@@ -46,7 +46,7 @@ export default function Pricing() {
                 <p className="mt-3 rounded-2xl bg-canvas px-3 py-2 text-sm">
                   {over ? `Not for ${students} students` : p.priceKobo ? <>About <span className="font-semibold">{naira(p.priceKobo * students)}</span> a term for {students} students</> : "Free for ever"}
                 </p>
-                <ul className="mt-5 grid flex-1 gap-2 text-sm">
+                <ul className="mt-5 grid flex-1 content-start gap-2 text-sm">
                   {p.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-orchid-500" /> {f}</li>)}
                 </ul>
                 <Link href="/register" className={cn("mt-6 flex h-11 items-center justify-center rounded-xl font-semibold", p.highlighted ? "bg-brand-600 text-white hover:bg-brand-700" : "border border-line hover:bg-canvas")}>Start free trial</Link>
