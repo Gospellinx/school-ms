@@ -173,7 +173,7 @@ export default async function SchoolSite({ params }: { params: Promise<{ slug: s
         </div>
       </section>
 
-      <SiteFooter school={school} />
+      <SiteFooter school={school} slug={school.slug} />
     </div>
   );
 }

@@ -195,7 +195,7 @@ function Status() {
           </div>
         )}
       </main>
-      {data ? <SiteFooter school={data.school} /> : null}
+      {data ? <SiteFooter school={data.school} slug={data.school.slug} /> : null}
     </div>
   );
 }

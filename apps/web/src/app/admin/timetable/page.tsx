@@ -89,7 +89,7 @@ function PeriodsEditor({ initial, onSaved }: { initial: Period[]; onSaved: () =>
 }
 
 function ClassEditor({ classId }: { classId: string }) {
-  const week = useApi<Week & { slots: (Week["slots"][number] & { subjectId: string })[] }>(`timetable/classes/${classId}`);
+  const week = useApi<Omit<Week, "slots"> & { slots: (Week["slots"][number] & { subjectId: string })[] }>(`timetable/classes/${classId}`);
   const { data: subjects } = useApi<ClassSubject[]>(`classes/${classId}/subjects`);
   const [cells, setCells] = React.useState<Record<string, string>>({});
   const [editing, setEditing] = React.useState(false);

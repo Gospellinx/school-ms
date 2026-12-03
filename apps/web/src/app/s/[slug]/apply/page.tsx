@@ -32,6 +32,7 @@ export default function Apply() {
     notes: "",
     website: "",
   });
+  const [consent, setConsent] = React.useState(false);
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
 
   React.useEffect(() => {
@@ -50,7 +51,7 @@ export default function Apply() {
     setError(null);
     try {
       const body = Object.fromEntries(Object.entries(f).filter(([k, v]) => v !== "" || k === "website"));
-      const res = await publicApi<{ reference: string; key: string; status: string; feeKobo: number }>(`schools/${slug}/applications`, { method: "POST", body });
+      const res = await publicApi<{ reference: string; key: string; status: string; feeKobo: number }>(`schools/${slug}/applications`, { method: "POST", body: { ...body, consent } });
       rememberKey(res.reference, res.key);
       if (res.status === "pending_payment") {
         // Straight on to Paystack; the status page is where they come back to.
@@ -131,6 +132,10 @@ export default function Apply() {
                   <input type="text" name="website" tabIndex={-1} autoComplete="off" value={f.website} onChange={set("website")} className="hidden" aria-hidden="true" />
                 </div>
               </Card>
+              <label className="flex items-start gap-3 rounded-2xl bg-white p-4 text-sm">
+                <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 accent-brand-600" />
+                <span>I agree that {site.school.name} may use these details to process this application, as set out in its <a href={`/s/${slug}/privacy`} target="_blank" rel="noreferrer" className="font-semibold underline">privacy notice</a>.</span>
+              </label>
               <ErrorNote>{error}</ErrorNote>
               <button disabled={busy} className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl px-6 font-semibold text-white disabled:opacity-60" style={{ background: accent }}>
                 {busy ? "Submitting…" : site.admissions.feeKobo > 0 ? `Continue to pay ${naira(site.admissions.feeKobo)}` : "Submit application"} <ArrowRight className="h-4 w-4" />
@@ -142,7 +147,7 @@ export default function Apply() {
           </>
         )}
       </main>
-      {site ? <SiteFooter school={site.school} /> : null}
+      {site ? <SiteFooter school={site.school} slug={site.school.slug} /> : null}
     </div>
   );
 }
