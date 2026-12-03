@@ -57,6 +57,17 @@ import { AgentController } from './agent/agent.controller';
 import { AgentService } from './agent/agent.service';
 import { AgentActionsService } from './agent/agent.actions';
 import { SpeechService } from './agent/speech.service';
+import { BillingController, PlatformBillingController, PublicBillingController } from './billing/billing.controller';
+import { BillingService } from './billing/billing.service';
+import { PlanService } from './billing/plan.service';
+import { PlatformQuestionBankController, QuestionBankController } from './billing/question-bank.controller';
+import { PublicResultCheckController, ResultPinsController } from './operations/result-pins.controller';
+import { ParentTimetableController, StudentTimetableController, TimetableController } from './operations/timetable.controller';
+import { FinanceController, PayrollController } from './operations/finance.controller';
+import { PublicJobsController, RecruitmentController, StaffClockController } from './operations/people.controller';
+import { HostelController, LibraryController, ParentServicesController, StudentLibraryController, TransportController } from './operations/facilities.controller';
+import { LessonsController, StudentLearningController } from './operations/learning.controller';
+import { ParentPrivacyController, PrivacyController, PublicPrivacyController } from './operations/privacy.controller';
 
 @Module({
   imports: [DbModule, AuthModule],
@@ -91,6 +102,31 @@ import { SpeechService } from './agent/speech.service';
     AgentController,
     AdmissionsController,
     PublicSchoolController,
+    BillingController,
+    PublicBillingController,
+    PlatformBillingController,
+    PlatformQuestionBankController,
+    QuestionBankController,
+    ResultPinsController,
+    PublicResultCheckController,
+    TimetableController,
+    StudentTimetableController,
+    ParentTimetableController,
+    FinanceController,
+    PayrollController,
+    RecruitmentController,
+    PublicJobsController,
+    StaffClockController,
+    HostelController,
+    LibraryController,
+    TransportController,
+    StudentLibraryController,
+    ParentServicesController,
+    LessonsController,
+    StudentLearningController,
+    PrivacyController,
+    ParentPrivacyController,
+    PublicPrivacyController,
   ],
   providers: [
     ResultsService,
@@ -120,6 +156,8 @@ import { SpeechService } from './agent/speech.service';
     SpeechService,
     AdmissionsEmailService,
     AdmissionsService,
+    PlanService,
+    BillingService,
   ],
 })
 export class AppModule {}

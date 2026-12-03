@@ -6,6 +6,7 @@ import { Principal } from '../auth/auth.types';
 import { assertTeachesClass, assertTeachesSubject, todayInLagos } from '../common/access';
 import { AttendanceService } from '../attendance/attendance.service';
 import { Tx } from '../db/client';
+import { assertStudentRoom } from '../billing/plan.service';
 import { DbService } from '../db/db.service';
 import { agentActions, classes, classSubjects, invoices, sections, staff, students, subjects, terms } from '../db/schema';
 import { FeesService } from '../fees/fees.service';
@@ -695,6 +696,7 @@ export class AgentActionsService {
         return this.dbs.withSchool(user.schoolId, async (tx) => {
           const [cls] = await tx.select({ id: classes.id }).from(classes).where(eq(classes.id, p.classId));
           if (!cls) throw new NotFoundException('That class no longer exists');
+          await assertStudentRoom(tx, user.schoolId, p.rows.length);
           const inserted = await tx
             .insert(students)
             .values(

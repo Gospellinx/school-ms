@@ -5,6 +5,7 @@ import { ZodType } from 'zod';
 import { todayInLagos } from '../common/access';
 import { config, costMicroUsd } from '../common/config';
 import { Tx } from '../db/client';
+import { PlanService } from '../billing/plan.service';
 import { DbService } from '../db/db.service';
 import { aiUsage, schools } from '../db/schema';
 
@@ -79,6 +80,7 @@ export class AiService {
   }
 
   private async assertBudget(schoolId: string) {
+    await new PlanService(this.dbs).assertModule(schoolId, 'ai');
     const b = await this.budget(schoolId);
     if (b.spentCents >= b.capCents) {
       throw new HttpException('Your school has used this month’s AI allowance. Ask the school to raise it, or try again next month.', HttpStatus.TOO_MANY_REQUESTS);

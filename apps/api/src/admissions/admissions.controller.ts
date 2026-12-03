@@ -62,6 +62,8 @@ const applySchema = z.object({
   relationship: z.string().trim().max(40).optional(),
   address: z.string().trim().max(300).optional(),
   notes: z.string().trim().max(1000).optional(),
+  /** The parent agreed to the school's privacy notice (Nigeria Data Protection Act). */
+  consent: z.boolean().optional(),
   /** Honeypot: hidden on the form, so only bots fill it in. */
   website: z.string().max(0, 'Leave this empty').optional(),
 });

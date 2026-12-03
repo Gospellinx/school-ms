@@ -1,13 +1,14 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { normalizeNigerianPhone } from '@school-ms/core';
 import bcrypt from 'bcryptjs';
-import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { Principal } from '../auth/auth.types';
 import { CurrentUser, LEADERSHIP, Roles } from '../auth/decorators';
 import { csvToObjects } from '../common/csv';
 import { assertOwned } from '../common/owned';
 import { found, parse, rethrowUnique, uuidParam } from '../common/validation';
+import { assertStudentRoom } from '../billing/plan.service';
 import { DbService } from '../db/db.service';
 import { classes, students } from '../db/schema';
 import { newPin } from '../auth/portal-auth.service';
@@ -88,6 +89,7 @@ export class StudentsController {
     try {
       return await this.dbs.withSchool(u.schoolId, async (tx) => {
         if (input.classId) await assertOwned(tx, classes, input.classId, 'Class');
+        if (input.classId) await assertStudentRoom(tx, u.schoolId, 1);
         const [row] = await tx.insert(students).values({ ...input, schoolId: u.schoolId }).returning();
         return publicStudent(row);
       });
@@ -141,6 +143,11 @@ export class StudentsController {
     return this.dbs.withSchool(u.schoolId, async (tx) => {
       await assertOwned(tx, classes, input.classId, 'Class');
       if (valid.length === 0) return { imported: 0, parentsLinked: 0, errors };
+      const already = await tx
+        .select({ n: students.admissionNumber })
+        .from(students)
+        .where(and(inArray(students.admissionNumber, valid.map((v) => v.admissionNumber)), isNotNull(students.classId)));
+      await assertStudentRoom(tx, u.schoolId, valid.length - already.length);
       await tx
         .insert(students)
         .values(valid.map((v) => ({ ...v, schoolId: u.schoolId })))

@@ -1,5 +1,5 @@
 import { BadRequestException, ForbiddenException, Injectable, Logger, NotFoundException } from '@nestjs/common';
-import { formatNaira, gradeAttempt, seededShuffle } from '@school-ms/core';
+import { formatNaira, gradeAttempt, PRIVACY_NOTICE_VERSION, seededShuffle } from '@school-ms/core';
 import bcrypt from 'bcryptjs';
 import { and, asc, desc, eq, gte, ilike, inArray, isNull, or, sql } from 'drizzle-orm';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
@@ -9,6 +9,7 @@ import { CbtService } from '../cbt/cbt.service';
 import { config } from '../common/config';
 import { found } from '../common/validation';
 import { Tx } from '../db/client';
+import { assertStudentRoom } from '../billing/plan.service';
 import { DbService } from '../db/db.service';
 import {
   admissionClasses,
@@ -28,6 +29,7 @@ import {
   studentGuardians,
   students,
   subjects,
+  consents,
 } from '../db/schema';
 import { AdmissionsEmailService, QueuedEmail } from './admissions-email.service';
 import { PaystackClient, PaystackTransaction } from '../fees/paystack.client';
@@ -88,6 +90,8 @@ export interface ApplyInput {
   relationship?: string;
   address?: string;
   notes?: string;
+  /** The parent ticked the privacy notice (NDPA consent). */
+  consent?: boolean;
 }
 
 function accessSecret(): string {
@@ -426,6 +430,9 @@ export class AdmissionsService {
         })
         .returning();
       await this.event(tx, a, 'submitted', `Applied for ${await this.classLabel(tx, a.classId)}`);
+      if (input.consent) {
+        await tx.insert(consents).values({ schoolId: school.id, subjectType: 'applicant', subjectId: a.id, purpose: 'data_processing', version: PRIVACY_NOTICE_VERSION, granted: true });
+      }
 
       if (fee > 0) {
         const link = this.statusLink(school, a);
@@ -1148,6 +1155,7 @@ export class AdmissionsService {
       const [clash] = await tx.select({ id: students.id }).from(students).where(eq(students.admissionNumber, admissionNumber));
       if (clash) throw new BadRequestException(`Admission number ${admissionNumber} is already in use`);
 
+      await assertStudentRoom(tx, school.id, 1);
       const pin = newPin();
       const [student] = await tx
         .insert(students)

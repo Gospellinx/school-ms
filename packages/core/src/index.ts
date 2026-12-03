@@ -13,3 +13,4 @@ export * from './snap';
 export * from './lesson-book';
 export * from './forecast';
 export * from './autopilot';
+export * from './operations';

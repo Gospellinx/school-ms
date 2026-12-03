@@ -4,7 +4,7 @@ import bcrypt from 'bcryptjs';
 import { and, eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { DbService, scopeToSchool } from '../db/db.service';
-import { schools, sections, staff } from '../db/schema';
+import { partners, schools, sections, staff } from '../db/schema';
 import { rethrowUnique } from '../common/validation';
 import { DEFAULT_SECTIONS } from '../setup/defaults';
 import { TokenRole } from './auth.types';
@@ -27,7 +27,12 @@ export const registerSchema = z.object({
     email: z.string().email(),
     password: z.string().min(8),
   }),
+  /** A partner's referral code, from the sign-up link (?ref=) or typed in. */
+  referralCode: z.string().trim().max(20).optional(),
 });
+
+/** Days of free access to every feature for a new school. */
+export const TRIAL_DAYS = 30;
 
 export const loginSchema = z.object({
   schoolSlug: z.string(),
@@ -45,9 +50,20 @@ export class AuthService {
   /** Creates a school, its default sections and its proprietor account. */
   async registerSchool(input: z.infer<typeof registerSchema>) {
     const passwordHash = await bcrypt.hash(input.owner.password, 10);
+    const [partner] = input.referralCode
+      ? await this.dbs.db.select({ id: partners.id, status: partners.status }).from(partners).where(eq(partners.code, input.referralCode.toUpperCase()))
+      : [];
     try {
       return await this.dbs.db.transaction(async (tx) => {
-        const [school] = await tx.insert(schools).values(input.school).returning();
+        const [school] = await tx
+          .insert(schools)
+          .values({
+            ...input.school,
+            planKey: 'trial',
+            trialEndsAt: new Date(Date.now() + TRIAL_DAYS * 24 * 60 * 60 * 1000),
+            partnerId: partner?.status === 'active' ? partner.id : null,
+          })
+          .returning();
         await scopeToSchool(tx, school.id);
         await tx.insert(sections).values(DEFAULT_SECTIONS.map((s) => ({ ...s, schoolId: school.id })));
         const [owner] = await tx
