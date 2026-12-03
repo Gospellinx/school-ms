@@ -1,0 +1,50 @@
+{
+  "packageId": "ng.learnpeak.app",
+  "host": "app.learnpeak.ng",
+  "name": "LearnPeak",
+  "launcherName": "LearnPeak",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#0b78c2",
+  "navigationColor": "#ffffff",
+  "navigationColorDark": "#000000",
+  "navigationDividerColor": "#e5e7eb",
+  "backgroundColor": "#f3f5f9",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://app.learnpeak.ng/icons/icon-512.png",
+  "maskableIconUrl": "https://app.learnpeak.ng/icons/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./learnpeak-upload.keystore",
+    "alias": "learnpeak"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Check results",
+      "shortName": "Results",
+      "url": "/parent/results",
+      "chosenIconUrl": "https://app.learnpeak.ng/icons/icon-192.png"
+    },
+    {
+      "name": "Exam prep",
+      "shortName": "Prep",
+      "url": "/student/prep",
+      "chosenIconUrl": "https://app.learnpeak.ng/icons/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://app.learnpeak.ng/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://app.learnpeak.ng/",
+  "minSdkVersion": 21
+}
